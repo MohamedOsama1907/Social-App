@@ -238,7 +238,7 @@ export default function PostCard({
       <article
         id={`post-${post._id}`}
         onClick={handlePostCardClick}
-        className="mx-auto w-full cursor-pointer rounded-2xl border border-[#e8e8e6] bg-white shadow-[0_8px_24px_rgba(22,22,26,0.06)]">
+        className="mx-auto w-full cursor-pointer rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-[0_8px_24px_rgba(22,22,26,0.04)] dark:shadow-none transition-colors duration-150">
         <header className="flex items-start justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:px-7">
           <div className="flex min-w-0 items-center gap-3">
             <Link to={profilePath(post.user)} className="shrink-0">
@@ -253,10 +253,10 @@ export default function PostCard({
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
                   <Link to={profilePath(post.user)} className="min-w-0">
-                    <h2 className="truncate text-sm font-semibold text-[#16161a] sm:text-base hover:underline">
+                    <h2 className="truncate text-sm font-semibold text-[#16161a] dark:text-[#f5f5f5] sm:text-base hover:underline">
                       {post.user.name}
                     </h2>
-                    <p className="truncate text-sm text-[#707078]">
+                    <p className="truncate text-sm text-[#707078] dark:text-[#a1a1aa]">
                       @{post.user.username}
                     </p>
                   </Link>
@@ -270,7 +270,7 @@ export default function PostCard({
                       type="button"
                       aria-label={`${isFollowing ? "Unfollow" : "Follow"} ${post.user.name}`}
                       aria-pressed={isFollowing}
-                      className="inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg  text-[#16161a] text-[10px] font-semibold transition-colors  sm:h-8 sm:px-2.5 sm:text-xs">
+                      className="inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg text-[#16161a] dark:text-[#f5f5f5] hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] px-2 text-[10px] font-semibold transition-colors sm:h-8 sm:px-2.5 sm:text-xs">
                       {isFollowing ? (
                         followingOverride?.userId === String(postOwnerId) &&
                         followingOverride.value ? (
@@ -284,7 +284,7 @@ export default function PostCard({
                   )}
                 </div>
               </div>
-              <div className=" flex items-center gap-1.5 text-xs text-[#929298] sm:text-sm">
+              <div className="flex items-center gap-1.5 text-xs text-[#929298] dark:text-[#71717a] sm:text-sm">
                 <span>{formatRelativePostTime(post.createdAt)}</span>
                 <span aria-hidden="true">·</span>
                 <Globe2 className="size-3.5" aria-hidden="true" />
@@ -304,7 +304,7 @@ export default function PostCard({
                 setIsActionsMenuOpen(!isActionsMenuOpen);
                 e.stopPropagation();
               }}
-              className="cursor-pointer flex size-9 items-center justify-center rounded-full text-[#707078] transition-colors hover:bg-[#f2f2f1] hover:text-[#16161a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16161a]/20">
+              className="cursor-pointer flex size-9 items-center justify-center rounded-full text-[#707078] dark:text-[#a1a1aa] transition-colors hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] dark:hover:text-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/40">
               <Ellipsis className="size-5" aria-hidden="true" />
             </button>
 
@@ -312,7 +312,7 @@ export default function PostCard({
               <div
                 role="menu"
                 aria-label="Post actions"
-                className="absolute right-0 top-full z-30 mt-2 w-56 overflow-hidden rounded-xl border border-[#e8e8e6] bg-white p-1.5 shadow-[0_12px_32px_rgba(22,22,26,0.14)]">
+                className="absolute right-0 top-full z-30 mt-2 w-56 overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#27272a] bg-white dark:bg-[#161618] p-1.5 shadow-[0_12px_32px_rgba(22,22,26,0.14)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
                 {/*only the post owner can edit or delete the post */}
                 {userInfo?._id === post.user._id && (
                   <button
@@ -322,7 +322,7 @@ export default function PostCard({
                       setIsActionsMenuOpen(false);
                       setIsEditModal(true);
                     }}
-                    className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#29292d] transition-colors hover:bg-[#f7f7f6]">
+                    className="cursor-pointer flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#29292d] dark:text-[#f5f5f5] transition-colors hover:bg-[#f7f7f6] dark:hover:bg-[#222226]">
                     <Pencil
                       className="size-4 text-[#707078]"
                       aria-hidden="true"
@@ -338,13 +338,21 @@ export default function PostCard({
                     setIsActionsMenuOpen(false);
                     handleBookMark();
                   }}
-                    disabled={bookmarkMutation.isPending}
-                  className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#29292d] transition-colors hover:bg-[#f7f7f6]">
+                  disabled={bookmarkMutation.isPending}
+                  className={`cursor-pointer flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                    post.bookmarked
+                      ? "text-[#d97706] dark:text-[#fbbf24] bg-[#fef3c7]/40 dark:bg-[#fbbf24]/10 hover:bg-[#fef3c7]/70 dark:hover:bg-[#fbbf24]/20"
+                      : "text-[#29292d] dark:text-[#f5f5f5] hover:bg-[#f7f7f6] dark:hover:bg-[#222226] hover:text-[#d97706] dark:hover:text-[#fbbf24]"
+                  }`}>
                   <Bookmark
-                    className={`size-4 text-[#707078] ${post.bookmarked ? "fill-current" : ""}`}
+                    className={`size-4 transition-all duration-150 ${
+                      post.bookmarked
+                        ? "fill-[#d97706] text-[#d97706] dark:fill-[#fbbf24] dark:text-[#fbbf24] dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]"
+                        : "text-[#707078] dark:text-[#a1a1aa]"
+                    }`}
                     aria-hidden="true"
                   />
-                  <span>
+                  <span className={post.bookmarked ? "font-semibold" : ""}>
                     {post.bookmarked ? "Remove from saved" : "Save post"}
                   </span>
                 </button>
@@ -352,14 +360,14 @@ export default function PostCard({
                   type="button"
                   role="menuitem"
                   onClick={handleCopyPostLink}
-                  className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#29292d] transition-colors hover:bg-[#f7f7f6]">
+                  className="cursor-pointer flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#29292d] dark:text-[#f5f5f5] transition-colors hover:bg-[#f7f7f6] dark:hover:bg-[#222226]">
                   <Copy className="size-4 text-[#707078]" aria-hidden="true" />
                   <span>Copy link</span>
                 </button>
                 {/*only the post owner can edit or delete the post */}
                 {userInfo?._id === post.user._id && (
                   <>
-                    <div className="mx-2 my-1 h-px bg-[#eeeeec]" />
+                    <div className="mx-2 my-1 h-px bg-[#eeeeec] dark:bg-[#262626]" />
                     <button
                       type="button"
                       role="menuitem"
@@ -368,7 +376,7 @@ export default function PostCard({
                         handleDelete();
                       }}
                     disabled={deleteMutation.isPending}
-                      className="cursor-pointer flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#c0393f] transition-colors hover:bg-[#fbecec]">
+                      className="cursor-pointer flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#c0393f] dark:text-[#f87171] transition-colors hover:bg-[#fbecec] dark:hover:bg-[#281416]">
                       <Trash2 className="size-4" aria-hidden="true" />
                       <span>Delete post</span>
                     </button>
@@ -381,14 +389,14 @@ export default function PostCard({
 
         <Link to={`/posts/postDetails/${post._id}`}>
           {post.body && (
-            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-4 pb-5 text-sm leading-6 text-[#16161a] sm:px-6 sm:text-base lg:px-7">
+            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-4 pb-5 text-sm leading-6 text-[#16161a] dark:text-[#f5f5f5] sm:px-6 sm:text-base lg:px-7">
               {post.body}
             </p>
           )}
           {post.image && (
             <div className="relative w-full overflow-hidden">
               {!imageLoaded && (
-                <div className="h-80 w-full animate-pulse bg-gray-100" />
+                <div className="h-80 w-full animate-pulse bg-gray-100 dark:bg-[#18181b]" />
               )}
 
               <img
@@ -406,7 +414,7 @@ export default function PostCard({
         {post.sharedPost && (
           <div
             onClick={handleSharedPostClick}
-            className="mx-4 mb-5 cursor-pointer overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9] sm:mx-6 lg:mx-7">
+            className="mx-4 mb-5 cursor-pointer overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#27272a] bg-[#fafaf9] dark:bg-[#18181b] transition-colors sm:mx-6 lg:mx-7 hover:border-gray-300 dark:hover:border-[#38383e]">
             <div className="flex items-center gap-2.5 px-3.5 py-3 sm:px-4">
               <Link to={profilePath(post.sharedPost.user)} className="shrink-0">
                 <img
@@ -420,16 +428,16 @@ export default function PostCard({
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
                   <Link
                     to={profilePath(post.sharedPost.user)}
-                    className="truncate text-xs font-semibold text-[#16161a] hover:underline sm:text-sm">
+                    className="truncate text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] hover:underline sm:text-sm">
                     {post.sharedPost.user.name}
                   </Link>
                   <Link
                     to={profilePath(post.sharedPost.user)}
-                    className="truncate text-xs text-[#707078] hover:underline">
+                    className="truncate text-xs text-[#707078] dark:text-[#a1a1aa] hover:underline">
                     @{post.sharedPost.user.username}
                   </Link>
                 </div>
-                <div className="flex items-center gap-1 text-[11px] text-[#929298] sm:text-xs">
+                <div className="flex items-center gap-1 text-[11px] text-[#929298] dark:text-[#71717a] sm:text-xs">
                   <span>
                     {formatRelativePostTime(post.sharedPost.createdAt)}
                   </span>
@@ -441,7 +449,7 @@ export default function PostCard({
             </div>
 
             {post.sharedPost.body && (
-              <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-3.5 pb-3 text-xs leading-5 text-[#16161a] sm:px-4 sm:text-sm">
+              <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-3.5 pb-3 text-xs leading-5 text-[#16161a] dark:text-[#f5f5f5] sm:px-4 sm:text-sm">
                 {post.sharedPost.body.trim()}
               </p>
             )}
@@ -457,7 +465,7 @@ export default function PostCard({
           </div>
         )}
         <footer className="px-4 py-4 sm:px-6 lg:px-7">
-          <div className="flex items-center justify-between border-b border-[#eeeeec] pb-3 text-xs text-[#707078] sm:text-sm">
+          <div className="flex items-center justify-between border-b border-[#eeeeec] dark:border-[#262626] pb-3 text-xs text-[#707078] dark:text-[#a1a1aa] sm:text-sm">
             <span
               data-post-card-action
               className="cursor-pointer"
@@ -475,12 +483,12 @@ export default function PostCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-0 pt-2 text-[10px] font-medium text-[#707078] sm:gap-1 sm:text-sm">
+          <div className="grid grid-cols-4 gap-0 pt-2 text-[10px] font-medium text-[#707078] dark:text-[#a1a1aa] sm:gap-1 sm:text-sm">
             <button
               onClick={handleLike}
               disabled={likeMutation.isPending}
               type="button"
-              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 hover:text-[#F33E58] sm:gap-2 ${post.likes.includes(userInfo?._id) ? "text-[#F33E58]" : ""}`}>
+              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1e] hover:text-[#F43F5E] dark:hover:text-[#F43F5E] sm:gap-2 ${post.likes.includes(userInfo?._id) ? "text-[#F43F5E] dark:text-[#F43F5E]" : ""}`}>
               <Heart
                 className={`size-3.5 shrink-0 sm:size-4 ${post.likes.includes(userInfo?._id) ? "fill-current text-[#F33E58]" : ""}`}
                 aria-hidden="true"
@@ -490,7 +498,7 @@ export default function PostCard({
 
             <button
               type="button"
-              className="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 hover:text-[#16161a] sm:gap-2">
+              className="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-xl py-2 transition-colors duration-150 hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1e] hover:text-[#16161a] dark:hover:text-[#f5f5f5] sm:gap-2">
               <MessageCircle className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
 
               <Link to={`/posts/postDetails/${post._id}`}>
@@ -508,7 +516,7 @@ export default function PostCard({
                   ? "You can’t share your own post"
                   : "Share post"
               }
-              className={`flex min-w-0 items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 sm:gap-2 ${cannotSharePost ? "cursor-not-allowed text-[#929298]" : "cursor-pointer text-[#707078] hover:text-[#16161a]"}`}>
+              className={`flex min-w-0 items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 sm:gap-2 ${cannotSharePost ? "cursor-not-allowed text-[#929298] dark:text-[#52525b]" : "cursor-pointer text-[#707078] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1e] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"}`}>
               <Repeat2 className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
               <span className="whitespace-nowrap">
                 {isOwnPost ? "Your post" : "Share"}
@@ -520,18 +528,31 @@ export default function PostCard({
               type="button"
               aria-label={post.bookmarked ? "Remove saved post" : "Save post"}
               aria-pressed={Boolean(post.bookmarked)}
-              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-150 hover:text-[#16161a] sm:gap-2 ${post.bookmarked ? "text-[#16161a]" : ""}`}>
+              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg py-2 transition-all duration-150 sm:gap-2 ${
+                post.bookmarked
+                  ? "text-[#d97706] dark:text-[#fbbf24] bg-[#fef3c7]/60 dark:bg-[#fbbf24]/10 hover:bg-[#fef3c7] dark:hover:bg-[#fbbf24]/20"
+                  : "text-[#707078] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#1a1a1e] hover:text-[#d97706] dark:hover:text-[#fbbf24]"
+              }`}>
               <Bookmark
-                className={`size-3.5 shrink-0 sm:size-4 ${post.bookmarked ? "fill-current text-[#16161a]" : ""}`}
+                className={`size-3.5 shrink-0 sm:size-4 transition-all duration-150 ${
+                  post.bookmarked
+                    ? "fill-[#d97706] text-[#d97706] dark:fill-[#fbbf24] dark:text-[#fbbf24] dark:drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]"
+                    : ""
+                }`}
                 aria-hidden="true"
               />
-              <span className="whitespace-nowrap">
+              <span
+                className={`whitespace-nowrap transition-colors duration-150 ${
+                  post.bookmarked
+                    ? "font-semibold text-[#d97706] dark:text-[#fbbf24]"
+                    : ""
+                }`}>
                 {post.bookmarked ? "Saved" : "Save"}
               </span>
             </button>
           </div>
           {post.topComment && showTopComment && (
-            <div className="mt-3 rounded-2xl border border-[#eeeeec] bg-[#fafaf9] p-3 sm:p-3.5">
+            <div className="mt-3 rounded-2xl border border-[#eeeeec] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618] p-3 sm:p-3.5">
               <div className="flex items-start gap-2.5">
                 <Link
                   to={profilePath(post.topComment.commentCreator)}
@@ -553,12 +574,12 @@ export default function PostCard({
                       onUpdated={handleTopCommentUpdated}
                     />
                   ) : (
-                    <div className="min-w-0 rounded-xl bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(15,15,16,0.04)] ring-1 ring-[#f0f0ee]">
+                    <div className="min-w-0 rounded-xl bg-white dark:bg-[#1e1e22] px-3 py-2.5 shadow-xs dark:shadow-none ring-1 ring-[#f0f0ee] dark:ring-[#2b2b32]">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex min-w-0 flex-wrap items-center gap-x-2">
                           <Link
                             to={profilePath(post.topComment.commentCreator)}
-                            className="text-xs font-semibold text-[#16161a] hover:underline">
+                            className="text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] hover:underline">
                             {post.topComment.commentCreator.name}
                           </Link>
                           {(post.topComment.isEdited ||
@@ -566,13 +587,13 @@ export default function PostCard({
                               post.topComment.createdAt &&
                               new Date(post.topComment.updatedAt) >
                                 new Date(post.topComment.createdAt))) && (
-                            <span className="text-[10px] text-[#929298]">
+                            <span className="text-[10px] text-[#929298] dark:text-[#71717a]">
                               Edited
                             </span>
                           )}
                           <Link
                             to={profilePath(post.topComment.commentCreator)}
-                            className="text-[11px] text-[#929298] hover:underline">
+                            className="text-[11px] text-[#929298] dark:text-[#71717a] hover:underline">
                             @{post.topComment.commentCreator.username}
                           </Link>
                         </div>
@@ -591,13 +612,13 @@ export default function PostCard({
                               onClick={() =>
                                 setIsTopCommentMenuOpen((open) => !open)
                               }
-                              className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#707078] transition-colors hover:bg-black/5 hover:text-[#16161a]">
+                              className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#707078] dark:text-[#a1a1aa] transition-colors hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#16161a] dark:hover:text-[#f5f5f5]">
                               <Ellipsis className="size-4" aria-hidden="true" />
                             </button>
                             {isTopCommentMenuOpen && (
                               <div
                                 role="menu"
-                                className="absolute right-0 top-full z-20 mt-1 w-32 overflow-hidden rounded-xl border border-[#e8e8e6] bg-white p-1 shadow-[0_8px_24px_rgba(22,22,26,0.12)]">
+                                className="absolute right-0 top-full z-20 mt-1 w-32 overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#27272a] bg-white dark:bg-[#161618] p-1 shadow-[0_8px_24px_rgba(22,22,26,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
                                 <button
                                   type="button"
                                   role="menuitem"
@@ -605,7 +626,7 @@ export default function PostCard({
                                     setIsTopCommentMenuOpen(false);
                                     setIsEditingTopComment(true);
                                   }}
-                                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#29292d] hover:bg-[#f7f7f6]">
+                                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#29292d] dark:text-[#f5f5f5] hover:bg-[#f7f7f6] dark:hover:bg-[#222226]">
                                   <Pencil
                                     className="size-3.5"
                                     aria-hidden="true"
@@ -616,7 +637,7 @@ export default function PostCard({
                                   type="button"
                                   role="menuitem"
                                   disabled
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#c0393f] opacity-60">
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#c0393f] dark:text-[#f87171] opacity-60">
                                   <Trash2
                                     className="size-3.5"
                                     aria-hidden="true"
@@ -634,7 +655,7 @@ export default function PostCard({
                           to={`/posts/postDetails/${post._id}`}
                           className="block cursor-pointer">
                           {post.topComment.content && (
-                            <p className="mt-1 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] sm:text-sm">
+                            <p className="mt-1 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] dark:text-[#d4d4d8] sm:text-sm">
                               {post.topComment.content}
                             </p>
                           )}

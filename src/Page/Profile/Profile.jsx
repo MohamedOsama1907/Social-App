@@ -24,10 +24,10 @@ import {
 function UserRowSkeleton() {
   return (
     <div className="flex items-center gap-3 px-4 py-3 animate-pulse">
-      <div className="w-9 h-9 rounded-full bg-[#eeeeec] shrink-0" />
+      <div className="w-9 h-9 rounded-full bg-[#eeeeec] dark:bg-[#262626] shrink-0" />
       <div className="flex-1 space-y-1.5">
-        <div className="h-3 w-28 rounded bg-[#eeeeec]" />
-        <div className="h-2.5 w-20 rounded bg-[#f2f2f1]" />
+        <div className="h-3 w-28 rounded bg-[#eeeeec] dark:bg-[#262626]" />
+        <div className="h-2.5 w-20 rounded bg-[#f2f2f1] dark:bg-[#1e1e24]" />
       </div>
     </div>
   );
@@ -104,13 +104,13 @@ function UserRow({ user, token, setUserInfo, initialIsFollowing }) {
           loading="lazy"
           src={user.photo}
           alt={user.name}
-          className="w-9 h-9 rounded-full object-cover border border-[#16161a]/8 bg-[#eeeeec] shrink-0"
+          className="w-9 h-9 rounded-full object-cover border border-[#16161a]/8 bg-[#eeeeec] dark:bg-[#262626] shrink-0"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-[13.5px] font-semibold text-[#16161a] truncate">
+          <p className="text-[13.5px] font-semibold text-[#16161a] dark:text-[#f5f5f5] truncate">
             {user.name}
           </p>
-          <p className="text-[12.5px] text-gray-500 truncate">
+          <p className="text-[12.5px] text-gray-500 dark:text-[#a1a1aa] truncate">
             @{user.username}
           </p>
         </div>
@@ -124,8 +124,8 @@ function UserRow({ user, token, setUserInfo, initialIsFollowing }) {
           aria-pressed={isFollowing}
           className={`inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-semibold transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 ${
             isFollowing
-              ? "border-[#e8e8e6] bg-[#f7f7f6] text-[#29292d] hover:border-[#c0393f]/20 hover:bg-[#fbecec] hover:text-[#c0393f]"
-              : "border-[#16161a] bg-[#16161a] text-white hover:bg-[#303036]"
+              ? "border-[#e8e8e6] dark:border-[#262626] bg-[#f7f7f6] dark:bg-[#1e1e24] text-[#29292d] dark:text-[#f5f5f5] hover:border-[#c0393f]/20 hover:bg-[#fbecec] dark:hover:bg-[#281416] hover:text-[#c0393f] dark:hover:text-[#f87171]"
+              : "border-[#16161a] dark:border-[#f5f5f5] bg-[#16161a] dark:bg-[#f5f5f5] text-white dark:text-[#0a0a0a] hover:bg-[#303036] dark:hover:bg-[#e4e4e7]"
           }`}>
           {isUpdatingFollow ? (
             <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -311,9 +311,9 @@ export default function Profile() {
       <div className="">
         {/* ===== Header card: cover + profile photo + identity ===== */}
         {/* i should make a skelleton here suitable to the profile */}
-        <div className="mt-4 lg:mt-12 bg-white  rounded-2xl border border-[#16161a]/8 shadow-[0_1px_2px_rgba(15,15,16,0.04),0_10px_28px_-14px_rgba(15,15,16,0.10)] overflow-hidden">
+        <div className="mt-4 lg:mt-12 bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] shadow-[0_1px_2px_rgba(15,15,16,0.04),0_10px_28px_-14px_rgba(15,15,16,0.10)] dark:shadow-none overflow-hidden transition-colors duration-150">
           {/* Cover */}
-          <div className="relative h-36 w-full bg-[#eeeeec] md:h-48 lg:h-60">
+          <div className="relative h-36 w-full bg-[#eeeeec] dark:bg-[#18181b] md:h-48 lg:h-60">
             <img
               loading="lazy"
               src={cover || imageCover}
@@ -331,12 +331,12 @@ export default function Profile() {
                     loading="lazy"
                     src={photo}
                     alt={name}
-                    className="size-full rounded-full border-4 border-white bg-[#eeeeec] object-cover shadow-[0_1px_2px_rgba(15,15,16,0.04),0_10px_28px_-14px_rgba(15,15,16,0.14)]"
+                    className="size-full rounded-full border-4 border-white dark:border-[#121212] bg-[#eeeeec] dark:bg-[#18181b] object-cover shadow-[0_1px_2px_rgba(15,15,16,0.04),0_10px_28px_-14px_rgba(15,15,16,0.14)]"
                   />
                 </Link>
                 <button
                   onClick={() => setUploadModal(true)}
-                  className="absolute bottom-0 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#16161a] text-white shadow-[0_2px_8px_rgba(22,22,26,0.2)] transition-colors hover:bg-[#303036] focus-within:outline-none focus-within:ring-2 focus-within:ring-[#16161a]/30 focus-within:ring-offset-2 sm:size-9">
+                  className="absolute bottom-0 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-white dark:border-[#121212] bg-[#16161a] dark:bg-[#262626] text-white dark:text-[#f5f5f5] shadow-[0_2px_8px_rgba(22,22,26,0.2)] transition-colors hover:bg-[#303036] dark:hover:bg-[#38383e] focus-within:outline-none focus-within:ring-2 focus-within:ring-[#16161a]/30 focus-within:ring-offset-2 sm:size-9">
                   <Camera className="size-3 md:size-4" aria-hidden="true" />
                 </button>
               </div>
@@ -349,25 +349,25 @@ export default function Profile() {
 
             <div className="mt-3 md:mt-4">
               <Link to="/my-profile" className="inline-block">
-                <h1 className="text-[19px] md:text-[22px] font-bold text-[#16161a] tracking-[-0.01em]">
+                <h1 className="text-[19px] md:text-[22px] font-bold text-[#16161a] dark:text-[#f5f5f5] tracking-[-0.01em]">
                   {name}
                 </h1>
-                <p className="text-[13px] md:text-[14px] text-gray-500 mt-0.5">
+                <p className="text-[13px] md:text-[14px] text-gray-500 dark:text-[#a1a1aa] mt-0.5">
                   @{username}
                 </p>
               </Link>
             </div>
 
             {/* Meta info row */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 md:mt-4 text-[12.5px] md:text-[13px] text-gray-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 md:mt-4 text-[12.5px] md:text-[13px] text-gray-500 dark:text-[#a1a1aa]">
               <span className="flex items-center gap-1.5 capitalize">
-                <UserRound size={14} className="text-gray-400" />
+                <UserRound size={14} className="text-gray-400 dark:text-[#71717a]" />
                 {gender}
               </span>
 
               {joinDate && (
                 <span className="flex items-center gap-1.5">
-                  <Calendar size={14} className="text-gray-400" />
+                  <Calendar size={14} className="text-gray-400 dark:text-[#71717a]" />
                   Joined {joinDate}
                 </span>
               )}
@@ -375,48 +375,48 @@ export default function Profile() {
           </div>
 
           {/* Stats bar — click to switch the active tab below */}
-          <div className="flex items-center justify-center gap-6 md:gap-10 py-3.5 md:py-4 border-t border-[#16161a]/6 bg-[#fafafa]">
+          <div className="flex items-center justify-center gap-6 md:gap-10 py-3.5 md:py-4 border-t border-[#16161a]/6 dark:border-[#262626] bg-[#fafafa] dark:bg-[#161618]">
             <button
               type="button"
               onClick={() => setActiveTab("followers")}
               className={`flex flex-col items-center px-3 md:px-5 py-1 rounded-lg transition-colors duration-150 ${
                 activeTab === "followers"
-                  ? "text-[#16161a]"
-                  : "text-gray-500 hover:text-[#16161a]"
+                  ? "text-[#16161a] dark:text-[#f5f5f5]"
+                  : "text-gray-500 dark:text-[#a1a1aa] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"
               }`}>
-              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a]">
+              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a] dark:text-[#f5f5f5]">
                 {followersCount}
               </span>
               <span className="text-[11.5px] md:text-[12.5px]">Followers</span>
             </button>
 
-            <div className="w-px h-8 bg-[#16161a]/8" />
+            <div className="w-px h-8 bg-[#16161a]/8 dark:bg-[#262626]" />
 
             <button
               type="button"
               onClick={() => setActiveTab("following")}
               className={`flex flex-col items-center px-3 md:px-5 py-1 rounded-lg transition-colors duration-150  ${
                 activeTab === "following"
-                  ? "text-[#16161a]"
-                  : "text-gray-500 hover:text-[#16161a]"
+                  ? "text-[#16161a] dark:text-[#f5f5f5]"
+                  : "text-gray-500 dark:text-[#a1a1aa] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"
               }`}>
-              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a]">
+              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a] dark:text-[#f5f5f5]">
                 {followingCount}
               </span>
               <span className="text-[11.5px] md:text-[12.5px]">Following</span>
             </button>
 
-            <div className="w-px h-8 bg-[#16161a]/8" />
+            <div className="w-px h-8 bg-[#16161a]/8 dark:bg-[#262626]" />
 
             <button
               type="button"
               onClick={() => setActiveTab("bookmarks")}
               className={`flex flex-col items-center px-3 md:px-5 py-1 rounded-lg transition-colors duration-150 ${
                 activeTab === "bookmarks"
-                  ? "text-[#16161a]"
-                  : "text-gray-500 hover:text-[#16161a]"
+                  ? "text-[#16161a] dark:text-[#f5f5f5]"
+                  : "text-gray-500 dark:text-[#a1a1aa] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"
               }`}>
-              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a]">
+              <span className="text-[16px] md:text-[18px] font-bold text-[#16161a] dark:text-[#f5f5f5]">
                 {bookmarksCount}
               </span>
               <span className="text-[11.5px] md:text-[12.5px]">Bookmarks</span>
@@ -426,7 +426,7 @@ export default function Profile() {
 
         <div className="w-full mx-auto mx-w-200 xl:max-w-237.5">
           {/* ===== Tab bar ===== */}
-          <div className="mt-5 md:mt-6 flex items-center gap-1 bg-white rounded-xl border border-[#16161a]/8 p-1">
+          <div className="mt-5 md:mt-6 flex items-center gap-1 bg-white dark:bg-[#121212] rounded-xl border border-[#16161a]/8 dark:border-[#262626] p-1">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -434,8 +434,8 @@ export default function Profile() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`flex-1 text-center py-2 md:py-2.5 rounded-lg text-[12.5px] md:text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
                   activeTab === tab.key
-                    ? "bg-[#eeeeec] text-[#16161a]"
-                    : "text-gray-500 hover:bg-[#f2f2f1] hover:text-[#16161a]"
+                    ? "bg-[#eeeeec] dark:bg-[#262626] text-[#16161a] dark:text-[#f5f5f5]"
+                    : "text-gray-500 dark:text-[#a1a1aa] hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"
                 }`}>
                 {tab.label}
               </button>
@@ -464,14 +464,14 @@ export default function Profile() {
                   ))}
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-[#16161a]/8 py-14 md:py-20 px-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] flex items-center justify-center mb-3">
-                    <Bookmark size={20} className="text-gray-400" />
+                <div className="flex flex-col items-center justify-center text-center bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] py-14 md:py-20 px-6">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] dark:bg-[#18181b] flex items-center justify-center mb-3">
+                    <Bookmark size={20} className="text-gray-400 dark:text-[#71717a]" />
                   </div>
-                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a]">
+                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a] dark:text-[#f5f5f5]">
                     No posts yet
                   </p>
-                  <p className="text-[12.5px] md:text-[13px] text-gray-500 mt-1 max-w-70">
+                  <p className="text-[12.5px] md:text-[13px] text-gray-500 dark:text-[#a1a1aa] mt-1 max-w-70">
                     When {name?.split(" ")[0] ?? "this user"} shares something,
                     it will appear here.{" "}
                   </p>
@@ -480,13 +480,13 @@ export default function Profile() {
             {/* --- Followers --- */}
             {activeTab === "followers" &&
               (followersLoading ? (
-                <div className="bg-white rounded-2xl border border-[#16161a]/8 divide-y divide-[#16161a]/6">
+                <div className="bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] divide-y divide-[#16161a]/6 dark:divide-[#262626]">
                   <UserRowSkeleton />
                   <UserRowSkeleton />
                   <UserRowSkeleton />
                 </div>
               ) : followersUsers && followersUsers.length > 0 ? (
-                <ul className="bg-white rounded-2xl border border-[#16161a]/8 divide-y divide-[#16161a]/6 max-h-80 overflow-y-auto">
+                <ul className="bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] divide-y divide-[#16161a]/6 dark:divide-[#262626] max-h-80 overflow-y-auto">
                   {followersUsers.map((follower) => (
                     <UserRow
                       key={follower._id ?? follower.id}
@@ -501,14 +501,14 @@ export default function Profile() {
                   ))}
                 </ul>
               ) : (
-                <div className="flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-[#16161a]/8 py-14 md:py-20 px-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] flex items-center justify-center mb-3">
-                    <Users size={20} className="text-gray-400" />
+                <div className="flex flex-col items-center justify-center text-center bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] py-14 md:py-20 px-6">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] dark:bg-[#18181b] flex items-center justify-center mb-3">
+                    <Users size={20} className="text-gray-400 dark:text-[#71717a]" />
                   </div>
-                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a]">
+                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a] dark:text-[#f5f5f5]">
                     No followers yet
                   </p>
-                  <p className="text-[12.5px] md:text-[13px] text-gray-500 mt-1 max-w-70">
+                  <p className="text-[12.5px] md:text-[13px] text-gray-500 dark:text-[#a1a1aa] mt-1 max-w-70">
                     People who follow this account will show up here.
                   </p>
                 </div>
@@ -517,13 +517,13 @@ export default function Profile() {
             {/* --- Following --- */}
             {activeTab === "following" &&
               (followingLoading ? (
-                <div className="bg-white rounded-2xl border border-[#16161a]/8 divide-y divide-[#16161a]/6">
+                <div className="bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] divide-y divide-[#16161a]/6 dark:divide-[#262626]">
                   <UserRowSkeleton />
                   <UserRowSkeleton />
                   <UserRowSkeleton />
                 </div>
               ) : followingUsers && followingUsers.length > 0 ? (
-                <ul className="bg-white rounded-2xl border border-[#16161a]/8 divide-y divide-[#16161a]/6 max-h-80 overflow-y-auto">
+                <ul className="bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] divide-y divide-[#16161a]/6 dark:divide-[#262626] max-h-80 overflow-y-auto">
                   {followingUsers.map((followed) => (
                     <UserRow
                       key={followed._id ?? followed.id}
@@ -535,14 +535,14 @@ export default function Profile() {
                   ))}
                 </ul>
               ) : (
-                <div className="flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-[#16161a]/8 py-14 md:py-20 px-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] flex items-center justify-center mb-3">
-                    <Users size={20} className="text-gray-400" />
+                <div className="flex flex-col items-center justify-center text-center bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] py-14 md:py-20 px-6">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] dark:bg-[#18181b] flex items-center justify-center mb-3">
+                    <Users size={20} className="text-gray-400 dark:text-[#71717a]" />
                   </div>
-                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a]">
+                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a] dark:text-[#f5f5f5]">
                     Not following anyone yet
                   </p>
-                  <p className="text-[12.5px] md:text-[13px] text-gray-500 mt-1 max-w-70">
+                  <p className="text-[12.5px] md:text-[13px] text-gray-500 dark:text-[#a1a1aa] mt-1 max-w-70">
                     Accounts this user follows will show up here.
                   </p>
                 </div>
@@ -567,14 +567,14 @@ export default function Profile() {
                   ))}
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-[#16161a]/8 py-14 md:py-20 px-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] flex items-center justify-center mb-3">
-                    <Bookmark size={20} className="text-gray-400" />
+                <div className="flex flex-col items-center justify-center text-center bg-white dark:bg-[#121212] rounded-2xl border border-[#16161a]/8 dark:border-[#262626] py-14 md:py-20 px-6">
+                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f2f2f1] dark:bg-[#18181b] flex items-center justify-center mb-3">
+                    <Bookmark size={20} className="text-gray-400 dark:text-[#71717a]" />
                   </div>
-                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a]">
+                  <p className="text-[13.5px] md:text-[14.5px] font-medium text-[#16161a] dark:text-[#f5f5f5]">
                     No bookmarks yet
                   </p>
-                  <p className="text-[12.5px] md:text-[13px] text-gray-500 mt-1 max-w-70">
+                  <p className="text-[12.5px] md:text-[13px] text-gray-500 dark:text-[#a1a1aa] mt-1 max-w-70">
                     Posts this user saves will show up here.
                   </p>
                 </div>

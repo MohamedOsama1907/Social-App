@@ -194,22 +194,22 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 px-3 pt-20 pb-4 sm:px-4 sm:pt-24 sm:pb-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 dark:bg-black/60 px-3 pt-20 pb-4 sm:px-4 sm:pt-24 sm:pb-6 backdrop-blur-xs"
       onClick={onClose}>
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-post-title"
-        className="flex max-h-[83dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] bg-white shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)]">
-        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[#eeeeec] px-4 py-3.5 sm:px-6 sm:py-4">
+        className="flex max-h-[83dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)] dark:shadow-none">
+        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[#eeeeec] dark:border-[#262626] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0">
             <h2
               id="edit-post-title"
-              className="text-base font-semibold text-[#16161a] sm:text-lg">
+              className="text-base font-semibold text-[#16161a] dark:text-[#f5f5f5] sm:text-lg">
               Edit Post
             </h2>
-            <p className="mt-0.5 text-xs text-[#707078] sm:text-sm">
+            <p className="mt-0.5 text-xs text-[#707078] dark:text-[#a1a1aa] sm:text-sm">
               Update your post text or replace its image.
             </p>
           </div>
@@ -220,7 +220,7 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
             onClick={() => !isSubmitting && setIsEditModal(false)}
             aria-label="Close edit post"
             disabled={isSubmitting}
-            className="-mr-1.5 shrink-0 cursor-pointer rounded-full p-1.5 text-[#929298] transition-colors duration-150 hover:bg-[#f2f2f1] hover:text-[#16161a] focus:outline-none focus:ring-4 focus:ring-black/10 disabled:cursor-not-allowed disabled:opacity-50">
+            className="-mr-1.5 shrink-0 cursor-pointer rounded-full p-1.5 text-[#929298] dark:text-[#71717a] transition-colors duration-150 hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] dark:hover:text-[#f5f5f5] focus:outline-none focus:ring-4 focus:ring-black/10 disabled:cursor-not-allowed disabled:opacity-50">
             <X className="size-5" aria-hidden="true" />
           </button>
         </header>
@@ -242,12 +242,12 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
               )}
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#16161a]">
+                <p className="truncate text-sm font-semibold text-[#16161a] dark:text-[#f5f5f5]">
                   {userName}
                 </p>
 
                 {post.user?.username && (
-                  <p className="truncate text-xs text-[#707078]">
+                  <p className="truncate text-xs text-[#707078] dark:text-[#a1a1aa]">
                     @{String(post.user.username).replace(/^@/, "")}
                   </p>
                 )}
@@ -277,7 +277,7 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
                     ? "edit-post-body-error"
                     : undefined
                 }
-                className="resize-none w-full  rounded-xl border border-[#e8e8e6] bg-[#fafaf9] px-3.5 py-3 text-sm leading-6 text-[#16161a] outline-none transition-colors duration-150 placeholder:text-[#929298] hover:border-[#d8d8d5] focus:border-[#16161a] focus:bg-white focus:shadow-[0_0_0_3px_rgba(22,22,26,0.06)] sm:px-4 sm:py-3.5 sm:text-base"
+                className="resize-none w-full  rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618] px-3.5 py-3 text-sm leading-6 text-[#16161a] dark:text-[#f5f5f5] outline-none transition-colors duration-150 placeholder:text-[#929298] dark:placeholder:text-[#71717a] hover:border-[#d8d8d5] dark:hover:border-[#38383e] focus:border-[#16161a] dark:focus:border-[#3b82f6] focus:bg-white dark:focus:bg-[#161618] focus:shadow-[0_0_0_3px_rgba(22,22,26,0.06)] sm:px-4 sm:py-3.5 sm:text-base"
               />
 
               {touched.body && errors.body && (
@@ -309,8 +309,8 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
             />
 
             {imagePreview ? (
-              <div className="relative overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9]">
-                <div className="flex items-center gap-2 border-b border-[#eeeeec] px-3.5 py-2.5 text-xs font-medium text-[#707078]">
+              <div className="relative overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618]">
+                <div className="flex items-center gap-2 border-b border-[#eeeeec] dark:border-[#262626] px-3.5 py-2.5 text-xs font-medium text-[#707078] dark:text-[#a1a1aa]">
                   <ImageIcon size={15} aria-hidden="true" />
                   {values.image ? "New image preview" : "Current post image"}
                 </div>
@@ -346,21 +346,21 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
             ) : (
               <label
                 htmlFor="editPostImage"
-                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#d8d8d5] bg-[#fafaf9] px-3 py-6 text-center transition-colors hover:border-[#aaaab1] hover:bg-[#f7f7f7] sm:py-8">
-                <span className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[#f2f2f1] sm:size-11">
+                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#d8d8d5] dark:border-[#38383e] bg-[#fafaf9] dark:bg-[#161618] px-3 py-6 text-center transition-colors hover:border-[#aaaab1] dark:hover:border-[#52525b] hover:bg-[#f7f7f7] dark:hover:bg-[#1e1e24] sm:py-8">
+                <span className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[#f2f2f1] dark:bg-[#222226] sm:size-11">
                   <ImageIcon
                     className="size-4.5 text-[#929298]"
                     aria-hidden="true"
                   />
                 </span>
 
-                <span className="text-xs font-medium text-[#16161a] sm:text-sm">
+                <span className="text-xs font-medium text-[#16161a] dark:text-[#f5f5f5] sm:text-sm">
                   {post.image
                     ? "Choose a replacement image"
                     : "Add a photo to your post"}
                 </span>
 
-                <span className="mt-0.5 text-[11px] text-[#929298] sm:text-xs">
+                <span className="mt-0.5 text-[11px] text-[#929298] dark:text-[#71717a] sm:text-xs">
                   PNG, JPEG or JPG, up to 5 MB
                 </span>
               </label>
@@ -382,8 +382,8 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
             )}
 
             {post.sharedPost && (
-              <div className="overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9]">
-                <div className="flex items-center gap-2 border-b border-[#eeeeec] px-3.5 py-2.5 text-xs font-medium text-[#707078]">
+              <div className="overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618]">
+                <div className="flex items-center gap-2 border-b border-[#eeeeec] dark:border-[#262626] px-3.5 py-2.5 text-xs font-medium text-[#707078] dark:text-[#a1a1aa]">
                   <Repeat2 size={15} aria-hidden="true" />
                   Original shared post · not edited here
                 </div>
@@ -419,7 +419,7 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
                   </div>
 
                   {post.sharedPost.privacy && (
-                    <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-[11px] text-[#929298]">
+                    <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-[11px] text-[#929298] dark:text-[#71717a]">
                       <Globe2 size={12} aria-hidden="true" />
                       {post.sharedPost.privacy}
                     </span>
@@ -454,12 +454,12 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
             )}
           </div>
 
-          <footer className="flex shrink-0 flex-col-reverse gap-2.5 border-t border-[#eeeeec] px-4 py-3.5 sm:flex-row sm:justify-end sm:gap-3 sm:px-6 sm:py-4">
+          <footer className="flex shrink-0 flex-col-reverse gap-2.5 border-t border-[#eeeeec] dark:border-[#262626] px-4 py-3.5 sm:flex-row sm:justify-end sm:gap-3 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={() => setIsEditModal(false)}
               disabled={isSubmitting}
-              className="h-10 cursor-pointer rounded-lg border border-[#e8e8e6] bg-white px-4 text-sm font-medium text-[#16161a] transition-colors duration-150 hover:bg-[#fafaf9] focus:outline-none focus:ring-4 focus:ring-black/5 disabled:cursor-not-allowed disabled:opacity-50 sm:px-5">
+              className="h-10 cursor-pointer rounded-lg border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#18181b] px-4 text-sm font-medium text-[#16161a] dark:text-[#f5f5f5] transition-colors duration-150 hover:bg-[#fafaf9] dark:hover:bg-[#222226] focus:outline-none focus:ring-4 focus:ring-black/5 disabled:cursor-not-allowed disabled:opacity-50 sm:px-5">
               Cancel
             </button>
 
@@ -471,7 +471,7 @@ export default function EditPostModal({ post, setIsEditModal, onPostUpdated }) {
                 cannotSaveEmptyPost ||
                 imageNeedsReplacement
               }
-              className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#16161a] px-5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] focus:outline-none focus:ring-4 focus:ring-black/10 disabled:cursor-not-allowed disabled:opacity-45 sm:px-6">
+              className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-5 text-sm font-semibold text-white dark:text-[#0a0a0a] shadow-[0_8px_24px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] dark:hover:bg-[#e4e4e7] focus:outline-none focus:ring-4 focus:ring-black/10 disabled:cursor-not-allowed disabled:opacity-45 sm:px-6">
               {isSubmitting && (
                 <LoaderCircle
                   className="size-4 animate-spin"

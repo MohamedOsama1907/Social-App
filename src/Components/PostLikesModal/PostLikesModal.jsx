@@ -52,28 +52,28 @@ export default function PostLikesModal({ post, setIsLikeModalOpen }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 px-3 py-4 sm:px-4 sm:py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 dark:bg-black/60 px-3 py-4 sm:px-4 sm:py-6 backdrop-blur-xs"
       onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="post-likes-title"
-        className="flex max-h-[min(92dvh,720px)] w-full max-w-[480px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] bg-white shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)]">
+        className="flex max-h-[min(92dvh,720px)] w-full max-w-[480px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)] dark:shadow-none">
         {/* Header */}
-        <header className="flex items-center justify-between gap-3 border-b border-[#eeeeec] bg-gradient-to-b from-white to-[#fcfcfb] px-4 py-4 sm:px-6">
+        <header className="flex items-center justify-between gap-3 border-b border-[#eeeeec] dark:border-[#262626] bg-gradient-to-b from-white to-[#fcfcfb] dark:from-[#121212] dark:to-[#161618] px-4 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#f5f1f2] text-[#16161a]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#f5f1f2] dark:bg-[#22181c] text-[#16161a] dark:text-[#f5f5f5]">
               <Heart size={18} />
             </span>
 
             <div className="min-w-0">
               <h2
                 id="post-likes-title"
-                className="text-base font-semibold tracking-tight text-[#16161a] sm:text-lg">
+                className="text-base font-semibold tracking-tight text-[#16161a] dark:text-[#f5f5f5] sm:text-lg">
                 Likes
               </h2>
 
-              <p className="mt-0.5 text-xs text-[#707078] sm:text-[13px]">
+              <p className="mt-0.5 text-xs text-[#707078] dark:text-[#a1a1aa] sm:text-[13px]">
                 People who liked this post
               </p>
             </div>
@@ -83,7 +83,7 @@ export default function PostLikesModal({ post, setIsLikeModalOpen }) {
             type="button"
             onClick={() => setIsLikeModalOpen(false)}
             aria-label="Close likes"
-            className="mr-0.5 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#929298] transition-colors duration-200 hover:bg-[#f2f2f1] hover:text-[#16161a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16161a]">
+            className="mr-0.5 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#929298] dark:text-[#71717a] dark:text-[#71717a] transition-colors duration-200 hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] dark:hover:text-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16161a]">
             <X className="size-[18px]" />
           </button>
         </header>
@@ -117,10 +117,10 @@ export default function PostLikesModal({ post, setIsLikeModalOpen }) {
               <span className="mb-3 grid size-12 place-items-center rounded-full bg-[#f5f1f2] text-[#707078]">
                 <Heart className="size-5" />
               </span>
-              <p className="text-sm font-semibold text-[#16161a]">
+              <p className="text-sm font-semibold text-[#16161a] dark:text-[#f5f5f5]">
                 No likes yet
               </p>
-              <p className="mt-1 max-w-56 text-xs leading-5 text-[#929298]">
+              <p className="mt-1 max-w-56 text-xs leading-5 text-[#929298] dark:text-[#71717a]">
                 When people like this post, they&apos;ll appear here.
               </p>
             </div>
@@ -134,29 +134,29 @@ export default function PostLikesModal({ post, setIsLikeModalOpen }) {
                       ? "/my-profile"
                       : `/profile/${user._id ?? user.id}`
                   }
-                  className="group flex items-center gap-3 rounded-xl px-2.5 py-3 transition-colors duration-200 hover:bg-[#f8f8f7] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#16161a] sm:px-3">
+                  className="group flex items-center gap-3 rounded-xl px-2.5 py-3 transition-colors duration-200 hover:bg-[#f8f8f7] dark:hover:bg-[#18181b] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#16161a] sm:px-3">
                   {user.photo ? (
                     <img loading="lazy"
                       src={user.photo}
                       alt={user.name}
-                      className="size-11 shrink-0 rounded-full border border-[#eeeeec] bg-[#f2f2f1] object-cover ring-2 ring-transparent transition group-hover:ring-[#eeeeec]"
+                      className="size-11 shrink-0 rounded-full border border-[#eeeeec] dark:border-[#262626] bg-[#f2f2f1] dark:bg-[#18181b] object-cover ring-2 ring-transparent transition group-hover:ring-[#eeeeec]"
                     />
                   ) : (
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#eeeeec] bg-[#f5f5f4] text-[#777780]">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#eeeeec] dark:border-[#262626] bg-[#f5f5f4] dark:bg-[#18181b] text-[#777780] dark:text-[#a1a1aa]">
                       <UserRound size={19} />
                     </span>
                   )}
 
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-[#16161a] transition-colors group-hover:text-[#4d4d55]">
+                    <span className="block truncate text-sm font-semibold text-[#16161a] dark:text-[#f5f5f5] transition-colors group-hover:text-[#4d4d55]">
                       {user.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-xs text-[#929298]">
+                    <span className="mt-0.5 block truncate text-xs text-[#929298] dark:text-[#71717a]">
                       @{user.username}
                     </span>
                   </span>
 
-                  <ChevronRight className="size-4 shrink-0 text-[#c4c4c2] transition duration-200 group-hover:translate-x-0.5 group-hover:text-[#707078]" />
+                  <ChevronRight className="size-4 shrink-0 text-[#c4c4c2] dark:text-[#52525b] transition duration-200 group-hover:translate-x-0.5 group-hover:text-[#707078] dark:group-hover:text-[#a1a1aa]" />
                 </Link>
               ))}
             </div>
@@ -164,12 +164,12 @@ export default function PostLikesModal({ post, setIsLikeModalOpen }) {
         </div>
 
         {hasNextPage && (
-          <footer className="border-t border-[#eeeeec] bg-[#fcfcfb] px-4 py-3 text-center sm:px-6">
+          <footer className="border-t border-[#eeeeec] dark:border-[#262626] bg-[#fcfcfb] dark:bg-[#161618] px-4 py-3 text-center sm:px-6">
             <button
               type="button"
               disabled={isFetchingNextPage}
               onClick={() => fetchNextPage()}
-              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold text-[#424249] transition-colors hover:bg-[#f2f2f1] disabled:cursor-wait disabled:opacity-60">
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold text-[#424249] dark:text-[#f5f5f5] transition-colors hover:bg-[#f2f2f1] dark:hover:bg-[#222226] disabled:cursor-wait disabled:opacity-60">
               {isFetchingNextPage && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
               {isFetchingNextPage ? "Loading…" : "Show more"}
             </button>

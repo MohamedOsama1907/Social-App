@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Social App</title>
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('social_app_theme');
+          var isDark = saved === 'dark' || (!saved && (!window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches)) || !saved;
+          if (isDark && saved !== 'light') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

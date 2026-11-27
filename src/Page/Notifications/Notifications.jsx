@@ -95,11 +95,11 @@ function NotificationSkeleton() {
       {Array.from({ length: 5 }, (_, index) => (
         <div
           key={index}
-          className="flex animate-pulse gap-3 rounded-2xl border border-[#e8e8e6] bg-white px-4 py-5 shadow-[0_3px_12px_rgba(22,22,26,0.03)] sm:px-6">
-          <span className="size-11 shrink-0 rounded-full bg-[#eeeeec]" />
+          className="flex animate-pulse gap-3 rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] px-4 py-5 shadow-[0_3px_12px_rgba(22,22,26,0.03)] dark:shadow-none sm:px-6">
+          <span className="size-11 shrink-0 rounded-full bg-[#eeeeec] dark:bg-[#262626]" />
           <div className="flex-1 space-y-2 py-1">
-            <span className="block h-3.5 w-3/4 rounded bg-[#eeeeec]" />
-            <span className="block h-3 w-1/3 rounded bg-[#f2f2f1]" />
+            <span className="block h-3.5 w-3/4 rounded bg-[#eeeeec] dark:bg-[#262626]" />
+            <span className="block h-3 w-1/3 rounded bg-[#f2f2f1] dark:bg-[#1e1e24]" />
           </div>
         </div>
       ))}
@@ -286,27 +286,27 @@ function Notifications() {
       <Helmet>
         <title>Notifications | Social App</title>
       </Helmet>
-      <main className="min-h-[calc(100vh-4rem)] bg-[#fafaf9] pb-10 ">
+      <main className="min-h-[calc(100vh-4rem)] bg-[#fafaf9] dark:bg-[#0a0a0a] pb-10 transition-colors duration-150">
         <div className="w-[calc(100%-0.3rem)] lg:w-[calc(100%-2rem)] mx-auto pt-6 lg:pt-10 p-2 lg:p-5">
-          <header className="relative mb-5 flex flex-col gap-4 overflow-hidden rounded-3xl border border-[#e8e8e6] bg-gradient-to-br from-white via-white to-[#f3f2f8] p-4 shadow-[0_8px_28px_rgba(22,22,26,0.05)] sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <header className="relative mb-5 flex flex-col gap-4 overflow-hidden rounded-3xl border border-[#e8e8e6] dark:border-[#262626] bg-gradient-to-br from-white via-white to-[#f3f2f8] dark:from-[#121212] dark:via-[#141416] dark:to-[#18181f] p-4 shadow-[0_8px_28px_rgba(22,22,26,0.05)] dark:shadow-none sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:p-6 transition-colors duration-150">
             <div>
               <div className="flex items-center gap-2">
-                <span className="grid size-10 place-items-center rounded-2xl bg-[#16161a] text-white shadow-[0_5px_14px_rgba(22,22,26,0.16)]">
+                <span className="grid size-10 place-items-center rounded-2xl bg-[#16161a] dark:bg-[#1a1a20] border border-transparent dark:border-[#2e2e34] text-white dark:text-[#3b82f6] shadow-[0_5px_14px_rgba(22,22,26,0.16)] dark:shadow-none">
                   <Bell size={18} aria-hidden="true" />
                 </span>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#929298]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#929298] dark:text-[#71717a]">
                   Your activity
                 </p>
               </div>
-              <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#16161a] sm:text-[28px]">
+              <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#16161a] dark:text-[#f5f5f5] sm:text-[28px]">
                 Notifications
               </h1>
-              <p className="mt-1 text-sm text-[#707078]">
+              <p className="mt-1 text-sm text-[#707078] dark:text-[#a1a1aa]">
                 Updates from the people and posts you care about.
               </p>
             </div>
             <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-              <span className="rounded-full border border-[#e8e8e6] bg-white/80 px-3.5 py-2 text-xs font-semibold text-[#424249] shadow-sm">
+              <span className="rounded-full border border-[#e8e8e6] dark:border-[#262626] bg-white/80 dark:bg-[#18181b] px-3.5 py-2 text-xs font-semibold text-[#424249] dark:text-[#a1a1aa] shadow-sm">
                 {unreadNotificationCount} unread
               </span>
               <button
@@ -317,7 +317,7 @@ function Notifications() {
                   unreadNotificationCount === 0 ||
                   pendingReadIds.size > 0
                 }
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e8e8e6] bg-white px-3 text-xs font-semibold text-[#424249] transition-colors hover:bg-[#f7f7f6] disabled:cursor-not-allowed disabled:opacity-50">
+                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#18181b] px-3 text-xs font-semibold text-[#424249] dark:text-[#f5f5f5] transition-colors hover:bg-[#f7f7f6] dark:hover:bg-[#222226] disabled:cursor-not-allowed disabled:opacity-50">
                 {isMarkingAll ? (
                   <span className="size-3.5 animate-spin rounded-full border-2 border-[#d8d8d5] border-t-[#16161a]" />
                 ) : (
@@ -332,32 +332,32 @@ function Notifications() {
             {isLoading ? (
               <NotificationSkeleton />
             ) : errorMessage && notifications.length === 0 ? (
-              <div className="flex flex-col items-center px-5 py-14 text-center">
-                <span className="grid size-12 place-items-center rounded-full bg-[#f2f2f1] text-[#707078]">
-                  <Bell size={21} aria-hidden="true" />
+              <div className="flex flex-col items-center px-5 py-16 text-center rounded-3xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-sm transition-colors duration-150">
+                <span className="grid size-14 place-items-center rounded-2xl bg-[#f2f2f1] dark:bg-[#18181b] border border-transparent dark:border-[#262626] text-[#707078] dark:text-[#a1a1aa] shadow-xs">
+                  <Bell size={24} aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 text-sm font-semibold text-[#16161a]">
+                <h2 className="mt-5 text-base sm:text-lg font-semibold text-[#16161a] dark:text-[#f5f5f5]">
                   Notifications couldn’t be loaded
                 </h2>
-                <p className="mt-1 max-w-sm text-xs leading-5 text-[#707078]">
+                <p className="mt-1.5 max-w-sm text-xs sm:text-sm leading-5 text-[#c0393f] dark:text-[#f87171]">
                   {errorMessage}
                 </p>
                 <button
                   type="button"
                   onClick={() => loadNotifications(1)}
-                  className="mt-4 inline-flex min-h-9 cursor-pointer items-center rounded-lg bg-[#16161a] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#303036]">
+                  className="mt-4 inline-flex min-h-9 cursor-pointer items-center rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-4 text-xs font-semibold text-white dark:text-[#0a0a0a] transition-colors hover:bg-[#303036] dark:hover:bg-[#e4e4e7]">
                   Try again
                 </button>
               </div>
             ) : notifications.length === 0 ? (
-              <div className="flex flex-col items-center px-5 py-14 text-center">
-                <span className="grid size-12 place-items-center rounded-full bg-[#f2f2f1] text-[#707078]">
-                  <Bell size={21} aria-hidden="true" />
+              <div className="flex flex-col items-center px-5 py-16 text-center rounded-3xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-sm transition-colors duration-150">
+                <span className="grid size-14 place-items-center rounded-2xl bg-[#f2f2f1] dark:bg-[#18181b] border border-transparent dark:border-[#262626] text-[#707078] dark:text-[#a1a1aa] shadow-xs">
+                  <Bell size={24} aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 text-sm font-semibold text-[#16161a]">
+                <h2 className="mt-5 text-base sm:text-lg font-semibold text-[#16161a] dark:text-[#f5f5f5]">
                   You’re all caught up
                 </h2>
-                <p className="mt-1 max-w-sm text-xs leading-5 text-[#707078]">
+                <p className="mt-1.5 max-w-sm text-xs sm:text-sm leading-5 text-[#707078] dark:text-[#a1a1aa]">
                   When people interact with you, you’ll find their updates here.
                 </p>
               </div>
@@ -398,11 +398,11 @@ function Notifications() {
                           />
                         )}
                         {content ? (
-                          <span className="line-clamp-2 break-words text-[#424249]">
+                          <span className="line-clamp-2 break-words text-[#424249] dark:text-[#a1a1aa]">
                             {content}
                           </span>
                         ) : postId && !postImage ? (
-                          <span>View related post</span>
+                          <span className="text-[#16161a] dark:text-[#f5f5f5] font-medium">View related post</span>
                         ) : null}
                       </>
                     );
@@ -413,10 +413,10 @@ function Notifications() {
                           notificationId ??
                           `${timestamp ?? "notification"}-${index}`
                         }
-                        className={`relative flex min-w-0 gap-3 overflow-hidden rounded-2xl border px-4 py-4 shadow-[0_3px_12px_rgba(22,22,26,0.035)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_8px_22px_rgba(22,22,26,0.075)] sm:gap-4 sm:px-6 sm:py-5 ${isRead ? "border-[#e8e8e6] bg-white" : "border-[#dedee3] bg-gradient-to-r from-[#f7f7fa] to-white"}`}>
+                        className={`relative flex min-w-0 gap-3 overflow-hidden rounded-2xl border px-4 py-4 shadow-[0_3px_12px_rgba(22,22,26,0.035)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_8px_22px_rgba(22,22,26,0.075)] sm:gap-4 sm:px-6 sm:py-5 ${isRead ? "border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212]" : "border-[#dedee3] dark:border-[#38383e] bg-gradient-to-r from-[#f7f7fa] to-white dark:from-[#18181e] dark:to-[#121214]"}`}>
                         {!isRead && (
                           <span
-                            className="absolute bottom-0 left-0 top-0 w-1 bg-[#16161a]"
+                            className="absolute bottom-0 left-0 top-0 w-1 bg-[#16161a] dark:bg-[#3b82f6]"
                             aria-label="Unread"
                           />
                         )}
@@ -432,17 +432,17 @@ function Notifications() {
                                   DEFAULT_PROFILE_PHOTO
                                 }
                                 alt=""
-                                className="size-11 rounded-full bg-[#f2f2f1] object-cover sm:size-12"
+                                className="size-11 rounded-full bg-[#f2f2f1] dark:bg-[#1e1e24] object-cover sm:size-12"
                               />
                             </Link>
                           ) : (
                             <img
                               src={DEFAULT_PROFILE_PHOTO}
                               alt=""
-                              className="size-11 rounded-full bg-[#f2f2f1] object-cover sm:size-12"
+                              className="size-11 rounded-full bg-[#f2f2f1] dark:bg-[#1e1e24] object-cover sm:size-12"
                             />
                           )}
-                          <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full border-2 border-white bg-[#16161a] text-white shadow-sm">
+                          <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full border-2 border-white dark:border-[#121212] bg-[#16161a] dark:bg-[#3b82f6] text-white shadow-sm">
                             <Icon size={10} aria-hidden="true" />
                           </span>
                         </div>
@@ -450,7 +450,7 @@ function Notifications() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="break-words text-[13px] leading-5 text-[#424249] sm:text-sm">
+                              <p className="break-words text-[13px] leading-5 text-[#424249] dark:text-[#a1a1aa] sm:text-sm">
                                 {notification?.message ? (
                                   notification.message
                                 ) : (
@@ -458,11 +458,11 @@ function Notifications() {
                                     {actorProfilePath ? (
                                       <Link
                                         to={actorProfilePath}
-                                        className="font-semibold text-[#16161a] hover:underline">
+                                        className="font-semibold text-[#16161a] dark:text-[#f5f5f5] hover:underline">
                                         {actorName}
                                       </Link>
                                     ) : (
-                                      <span className="font-semibold text-[#16161a]">
+                                      <span className="font-semibold text-[#16161a] dark:text-[#f5f5f5]">
                                         {actorName}
                                       </span>
                                     )}{" "}
@@ -473,7 +473,7 @@ function Notifications() {
                               {timestamp && (
                                 <time
                                   dateTime={timestamp}
-                                  className="mt-1 block text-[11px] text-[#929298]">
+                                  className="mt-1 block text-[11px] text-[#929298] dark:text-[#71717a]">
                                   {formatRelativeTime(timestamp)}
                                 </time>
                               )}
@@ -488,7 +488,7 @@ function Notifications() {
                                   pendingReadIds.has(notificationId) ||
                                   isMarkingAll
                                 }
-                                className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[#707078] transition-colors hover:bg-[#f2f2f1] hover:text-[#16161a] disabled:cursor-wait disabled:opacity-50">
+                                className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-[#707078] transition-colors hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] text-[#707078] dark:text-[#a1a1aa] dark:hover:text-[#f5f5f5] disabled:cursor-wait disabled:opacity-50">
                                 {pendingReadIds.has(notificationId) ? (
                                   <span className="size-3.5 animate-spin rounded-full border-2 border-[#d8d8d5] border-t-[#16161a]" />
                                 ) : (
@@ -503,11 +503,11 @@ function Notifications() {
                               <Link
                                 to={`/posts/postDetails/${postId}`}
                                 onClick={() => handleMarkAsRead(notification)}
-                                className="mt-3 block max-w-xl rounded-xl border border-[#eeeeec] bg-[#fafaf9] px-3.5 py-3 text-xs text-[#707078] transition-colors hover:border-[#d8d8d5] hover:bg-white">
+                                className="mt-3 block max-w-xl rounded-xl border border-[#eeeeec] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b] px-3.5 py-3 text-xs text-[#707078] dark:text-[#a1a1aa] transition-colors hover:border-[#d8d8d5] dark:hover:border-[#38383e] hover:bg-white dark:hover:bg-[#222226]">
                                 {postPreview}
                               </Link>
                             ) : (
-                              <div className="mt-3 block max-w-xl rounded-xl border border-[#eeeeec] bg-[#fafaf9] px-3.5 py-3 text-xs text-[#707078]">
+                              <div className="mt-3 block max-w-xl rounded-xl border border-[#eeeeec] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b] px-3.5 py-3 text-xs text-[#707078] dark:text-[#a1a1aa]">
                                 {postPreview}
                               </div>
                             ))}
@@ -523,19 +523,19 @@ function Notifications() {
                     <button
                       type="button"
                       onClick={() => loadNotifications(currentPage + 1, true)}
-                      className="cursor-pointer text-left text-xs font-semibold text-[#16161a] underline underline-offset-2">
+                      className="cursor-pointer text-left text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] underline underline-offset-2">
                       Retry loading more
                     </button>
                   </div>
                 )}
 
                 {hasMore && !errorMessage && (
-                  <div className="border-t border-[#eeeeec] px-4 py-4 text-center sm:px-6">
+                  <div className="border-t border-[#eeeeec] dark:border-[#262626] px-4 py-4 text-center sm:px-6">
                     <button
                       type="button"
                       onClick={() => loadNotifications(currentPage + 1, true)}
                       disabled={isLoadingMore}
-                      className="inline-flex min-h-10 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e8e8e6] bg-white px-4 text-xs font-semibold text-[#424249] transition-colors hover:bg-[#f7f7f6] disabled:cursor-wait disabled:opacity-60">
+                      className="inline-flex min-h-10 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#18181b] px-4 text-xs font-semibold text-[#424249] dark:text-[#f5f5f5] transition-colors hover:bg-[#f7f7f6] dark:hover:bg-[#222226] disabled:cursor-wait disabled:opacity-60">
                       {isLoadingMore && (
                         <span className="size-3.5 animate-spin rounded-full border-2 border-[#d8d8d5] border-t-[#16161a]" />
                       )}

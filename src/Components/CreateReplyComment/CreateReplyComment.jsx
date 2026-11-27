@@ -116,10 +116,10 @@ export default function CreateReplyComment({
   }
 
   return (
-    <div className="mt-2 min-w-0 rounded-xl  bg-white p-2 sm:p-2.5">
+    <div className="mt-2 min-w-0 rounded-xl bg-white dark:bg-[#161618] p-2 sm:p-2.5 border border-transparent dark:border-[#262626]">
       <form onSubmit={handleSubmit}>
         {imagePreview && (
-          <div className="relative mb-2 w-fit max-w-full overflow-hidden rounded-lg border border-[#e8e8e6] bg-[#fafaf9]">
+          <div className="relative mb-2 w-fit max-w-full overflow-hidden rounded-lg border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b]">
             <img
               src={imagePreview}
               alt="Reply image preview"
@@ -176,19 +176,19 @@ export default function CreateReplyComment({
               placeholder="Write a reply..."
               aria-label="Write a reply"
               aria-invalid={Boolean(touched.content && errors.content)}
-              className="absolute bottom-0 left-0 z-10 max-h-28 min-h-9 w-full resize-none overflow-y-hidden rounded-lg border border-[#e8e8e6] bg-white px-2.5 py-2 pr-9 text-xs leading-5 text-[#16161a] outline-none transition-colors placeholder:text-[#929298] hover:border-[#d8d8d5] focus:border-[#16161a] sm:pr-10 sm:text-sm"
+              className="absolute bottom-0 left-0 z-10 max-h-28 min-h-9 w-full resize-none overflow-y-hidden rounded-lg border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#1a1a1e] px-2.5 py-2 pr-9 text-xs leading-5 text-[#16161a] dark:text-[#f5f5f5] outline-none transition-colors placeholder:text-[#929298] dark:placeholder:text-[#71717a] hover:border-[#d8d8d5] dark:hover:border-[#38383e] focus:border-[#16161a] dark:focus:border-[#3b82f6] sm:pr-10 sm:text-sm"
             />
             <label
               htmlFor={`reply-image-${commentId}`}
               title="Attach an image"
-              className="absolute bottom-0.5 right-0.5 z-20 flex size-7 cursor-pointer items-center justify-center rounded-lg bg-white text-[#707078] hover:bg-[#f2f2f1] hover:text-[#16161a]">
+              className="absolute bottom-0.5 right-0.5 z-20 flex size-7 cursor-pointer items-center justify-center rounded-lg bg-white dark:bg-[#1a1a1e] text-[#707078] dark:text-[#a1a1aa] hover:bg-[#f2f2f1] dark:hover:bg-[#26262c] hover:text-[#16161a] dark:hover:text-[#f5f5f5]">
               <ImageIcon className="size-3.5" aria-hidden="true" />
             </label>
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mb-0.5 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#16161a] px-2 text-[10px] font-semibold text-white transition-colors hover:bg-[#2a2a2e] disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:px-2.5 sm:text-xs">
+            className="mb-0.5 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-2 text-[10px] font-semibold text-white dark:text-[#0a0a0a] transition-colors hover:bg-[#2a2a2e] dark:hover:bg-[#e4e4e7] disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:px-2.5 sm:text-xs">
             {isSubmitting ? (
               <LoaderCircle
                 className="size-4 animate-spin"

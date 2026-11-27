@@ -402,8 +402,8 @@ export default function PostDetails() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="group inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e8e8e6] bg-white py-2 pl-2 pr-3.5 text-sm font-semibold text-[#424249] shadow-[0_1px_2px_rgba(15,15,16,0.04)] transition-all duration-150 hover:border-[#d8d8d5] hover:bg-[#fafaf9] hover:text-[#16161a] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16161a]/20 focus-visible:ring-offset-2">
-          <span className="grid size-7 place-items-center rounded-lg bg-[#f2f2f1] text-[#55555e] transition-colors duration-150 group-hover:bg-[#e8e8e6] group-hover:text-[#16161a]">
+          className="group inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] py-2 pl-2 pr-3.5 text-sm font-semibold text-[#424249] dark:text-[#f5f5f5] shadow-[0_1px_2px_rgba(15,15,16,0.04)] dark:shadow-none transition-all duration-150 hover:border-[#d8d8d5] dark:hover:border-[#38383e] hover:bg-[#fafaf9] dark:hover:bg-[#18181b] hover:text-[#16161a] dark:hover:text-[#f5f5f5] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16161a]/20 focus-visible:ring-offset-2">
+          <span className="grid size-7 place-items-center rounded-lg bg-[#f2f2f1] dark:bg-[#1e1e24] text-[#55555e] dark:text-[#a1a1aa] transition-colors duration-150 group-hover:bg-[#e8e8e6] dark:group-hover:bg-[#262626] group-hover:text-[#16161a] dark:group-hover:text-[#f5f5f5]">
             <ArrowLeft
               className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5"
               aria-hidden="true"
@@ -424,7 +424,7 @@ export default function PostDetails() {
       {!loading && error && (
         <div className=" px-4 sm:px-0">
           <div className="flex flex-col items-center justify-center text-center rounded-2xl border border-[#e8e8e6] bg-white py-16 px-6">
-            <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-[#fafaf9] border border-[#e8e8e6]">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-[#fafaf9] dark:bg-[#18181b] border border-[#e8e8e6] dark:border-[#262626]">
               <RefreshCw className="size-5 text-[#929298]" aria-hidden="true" />
             </div>
             <p className="text-sm font-medium text-[#16161a]">
@@ -457,24 +457,24 @@ export default function PostDetails() {
 
           {/* The post response provides the count and a top-comment preview. */}
           <div className="md:col-span-1 lg:col-span-2 min-w-0">
-            <div className="rounded-2xl border border-[#e8e8e6] bg-white px-4 py-4 sm:px-6 sm:py-5">
-              <h2 className=" text-sm font-semibold text-[#16161a] mb-3">
+            <div className="rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] px-4 py-4 sm:px-6 sm:py-5 transition-colors duration-150">
+              <h2 className=" text-sm font-semibold text-[#16161a] dark:text-[#f5f5f5] mb-3">
                 Comments ({post.commentsCount ?? 0})
               </h2>
 
               {(post.commentsCount ?? 0) === 0 ? (
                 <>
                   <div className="flex flex-col items-center justify-center text-center py-8">
-                    <div className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[#fafaf9] border border-[#e8e8e6]">
+                    <div className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-[#fafaf9] dark:bg-[#18181b] border border-[#e8e8e6] dark:border-[#262626]">
                       <MessageCircle
                         className="size-[18px] text-[#929298]"
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="text-xs font-medium text-[#16161a] sm:text-sm">
+                    <p className="text-xs font-medium text-[#16161a] dark:text-[#f5f5f5] sm:text-sm">
                       No comments yet
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#929298] sm:text-xs">
+                    <p className="mt-0.5 text-[11px] text-[#929298] dark:text-[#71717a] sm:text-xs">
                       Be the first to share what you think.
                     </p>
                   </div>
@@ -486,7 +486,7 @@ export default function PostDetails() {
                 </>
               ) : post.commentsCount > 0 ? (
                 <>
-                  <div className="mt-4 flex w-full min-w-0 flex-col divide-y divide-[#eeeeec] border-t border-[#eeeeec]">
+                  <div className="mt-4 flex w-full min-w-0 flex-col divide-y divide-[#eeeeec] dark:divide-[#262626] border-t border-[#eeeeec] dark:border-[#262626]">
                     {allComments.map((comment) => (
                       <div
                         key={comment._id}
@@ -512,12 +512,12 @@ export default function PostDetails() {
                               }
                             />
                           ) : (
-                            <div className="inline-block w-full min-w-0 max-w-full rounded-2xl bg-[#f2f2f1] px-3.5 py-2.5">
+                            <div className="inline-block w-full min-w-0 max-w-full rounded-2xl bg-[#f2f2f1] dark:bg-[#18181b] px-3.5 py-2.5">
                               <div className="flex items-start justify-between gap-2">
                                 <div className="flex min-w-0 flex-wrap items-center gap-x-2">
                                   <Link
                                     to={profilePath(comment.commentCreator)}
-                                    className="text-xs font-semibold text-[#16161a] hover:underline sm:text-[13px]">
+                                    className="text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] hover:underline sm:text-[13px]">
                                     {comment.commentCreator.name}
                                   </Link>
                                   {(comment.isEdited ||
@@ -525,7 +525,7 @@ export default function PostDetails() {
                                       comment.createdAt &&
                                       new Date(comment.updatedAt) >
                                         new Date(comment.createdAt))) && (
-                                    <span className="text-[10px] text-[#929298]">
+                                    <span className="text-[10px] text-[#929298] dark:text-[#71717a]">
                                       Edited
                                     </span>
                                   )}
@@ -551,7 +551,7 @@ export default function PostDetails() {
                                             : comment._id,
                                         )
                                       }
-                                      className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#707078] transition-colors hover:bg-black/5 hover:text-[#16161a]">
+                                      className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#707078] dark:text-[#a1a1aa] transition-colors hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#16161a] dark:hover:text-[#f5f5f5]">
                                       <Ellipsis
                                         className="size-4"
                                         aria-hidden="true"
@@ -560,7 +560,7 @@ export default function PostDetails() {
                                     {openCommentMenuId === comment._id && (
                                       <div
                                         role="menu"
-                                        className="absolute right-0 top-full z-20 mt-1 w-32 overflow-hidden rounded-xl border border-[#e8e8e6] bg-white p-1 shadow-[0_8px_24px_rgba(22,22,26,0.12)]">
+                                        className="absolute right-0 top-full z-20 mt-1 w-32 overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#27272a] bg-white dark:bg-[#161618] p-1 shadow-[0_8px_24px_rgba(22,22,26,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
                                         <button
                                           type="button"
                                           role="menuitem"
@@ -568,7 +568,7 @@ export default function PostDetails() {
                                             setOpenCommentMenuId(null);
                                             setEditingCommentId(comment._id);
                                           }}
-                                          className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#29292d] hover:bg-[#f7f7f6]">
+                                          className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#29292d] dark:text-[#f5f5f5] hover:bg-[#f7f7f6] dark:hover:bg-[#222226]">
                                           <Pencil
                                             className="size-3.5"
                                             aria-hidden="true"
@@ -584,7 +584,7 @@ export default function PostDetails() {
                                           onClick={() =>
                                             handleDeleteComment(comment)
                                           }
-                                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#c0393f] disabled:cursor-wait disabled:opacity-60">
+                                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[#c0393f] dark:text-[#f87171] disabled:cursor-wait disabled:opacity-60">
                                           <Trash2
                                             className="size-3.5"
                                             aria-hidden="true"
@@ -600,7 +600,7 @@ export default function PostDetails() {
                               </div>
 
                               {comment.content && (
-                                <p className="mt-0.5 w-full min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] sm:text-[13px]">
+                                <p className="mt-0.5 w-full min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] dark:text-[#e4e4e7] sm:text-[13px]">
                                   {comment.content}
                                 </p>
                               )}
@@ -626,7 +626,7 @@ export default function PostDetails() {
                                 comment._id ?? comment.id,
                               )}
                               onClick={() => handleCommentLike(comment)}
-                              className={`flex items-center gap-1 text-[11px] font-medium transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 sm:text-xs ${isCommentLikedByCurrentUser(comment) ? "text-[#F33E58]" : "text-[#929298] hover:text-[#16161a]"}`}>
+                              className={`flex items-center gap-1 text-[11px] font-medium transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 sm:text-xs ${isCommentLikedByCurrentUser(comment) ? "text-[#F33E58]" : "text-[#929298] dark:text-[#71717a] hover:text-[#16161a] dark:hover:text-[#f5f5f5]"}`}>
                               <Heart
                                 className={`size-3.5 ${isCommentLikedByCurrentUser(comment) ? "fill-current text-[#F33E58]" : ""}`}
                                 aria-hidden="true"
@@ -675,7 +675,7 @@ export default function PostDetails() {
                                       [comment._id]: false,
                                     }))
                                   }
-                                  className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-full border border-[#e8e8e6] hover:bg-[#eeeeec] px-3 py-1 text-[11px] font-semibold text-[#424249] transition-colors duration-150   sm:text-xs">
+                                  className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-full border border-[#e8e8e6] dark:border-[#262626] hover:bg-[#eeeeec] dark:hover:bg-[#262626] px-3 py-1 text-[11px] font-semibold text-[#424249] dark:text-[#a1a1aa] transition-colors duration-150   sm:text-xs">
                                   Hide replies
                                 </button>
                               ) : (
@@ -694,7 +694,7 @@ export default function PostDetails() {
                                       getAllReplieComments(comment._id, 1);
                                     }
                                   }}
-                                  className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-full border border-transparent bg-transparent px-3 py-1 text-[11px] font-semibold text-[#707078] transition-colors duration-150 hover:border-[#eeeeec] hover:bg-[#fafaf9] hover:text-[#16161a]  sm:text-xs">
+                                  className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-full border border-transparent bg-transparent px-3 py-1 text-[11px] font-semibold text-[#707078] dark:text-[#a1a1aa] transition-colors duration-150 hover:border-[#eeeeec] dark:hover:border-[#262626] hover:bg-[#fafaf9] dark:hover:bg-[#18181b] hover:text-[#16161a] dark:hover:text-[#f5f5f5]  sm:text-xs">
                                   View {comment.repliesCount}{" "}
                                   {comment.repliesCount === 1
                                     ? "reply"
@@ -706,7 +706,7 @@ export default function PostDetails() {
                                 <div className="relative ml-2 mt-3 space-y-3 pl-3 sm:ml-3 sm:pl-4">
                                   <span
                                     aria-hidden="true"
-                                    className="absolute left-0 top-3 bottom-3 border-l border-[#e8e8e6]"
+                                    className="absolute left-0 top-3 bottom-3 border-l border-[#e8e8e6] dark:border-[#262626]"
                                   />
                                   {(repliesByComment[comment._id] ?? []).map(
                                     (reply) => (
@@ -715,7 +715,7 @@ export default function PostDetails() {
                                         className="relative">
                                         <span
                                           aria-hidden="true"
-                                          className="absolute -left-3 top-0 h-3 w-3 rounded-bl-xl border-b border-l border-[#e8e8e6] sm:-left-4"
+                                          className="absolute -left-3 top-0 h-3 w-3 rounded-bl-xl border-b border-l border-[#e8e8e6] dark:border-[#262626] dark:border-[#262626] sm:-left-4"
                                         />
 
                                         <div className="flex min-w-0 items-start gap-2">
@@ -733,20 +733,20 @@ export default function PostDetails() {
                                           </Link>
 
                                           <div className="min-w-0 flex-1">
-                                            <div className="inline-block max-w-full rounded-2xl rounded-tl-md border border-[#eeeeec] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(15,15,16,0.03)]">
+                                            <div className="inline-block max-w-full rounded-2xl rounded-tl-md border border-[#eeeeec] dark:border-[#262626] bg-white dark:bg-[#18181b] px-3 py-2 shadow-[0_1px_2px_rgba(15,15,16,0.03)] dark:shadow-none">
                                               <div className="flex flex-wrap items-baseline gap-x-1.5">
                                                 <Link
                                                   to={profilePath(
                                                     reply.commentCreator,
                                                   )}
-                                                  className="text-xs font-semibold text-[#16161a] hover:underline">
+                                                  className="text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] hover:underline">
                                                   {reply.commentCreator.name}
                                                 </Link>
                                                 <Link
                                                   to={profilePath(
                                                     reply.commentCreator,
                                                   )}
-                                                  className="text-[11px] text-[#929298] hover:underline">
+                                                  className="text-[11px] text-[#929298] dark:text-[#71717a] hover:underline">
                                                   @
                                                   {
                                                     reply.commentCreator
@@ -756,7 +756,7 @@ export default function PostDetails() {
                                               </div>
 
                                               {reply.content && (
-                                                <p className="mt-0.5 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] sm:text-[13px]">
+                                                <p className="mt-0.5 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-5 text-[#424249] dark:text-[#e4e4e7] sm:text-[13px]">
                                                   {reply.content}
                                                 </p>
                                               )}
@@ -785,7 +785,7 @@ export default function PostDetails() {
                                     <button
                                       type="button"
                                       disabled={loadingReplyPages[comment._id]}
-                                      className="relative ml-3 rounded-xl px-3 py-2 text-sm text-[#707078] transition-colors hover:bg-gray-100 disabled:cursor-wait disabled:opacity-60 sm:ml-4"
+                                      className="relative ml-3 rounded-xl px-3 py-2 text-sm text-[#707078] dark:text-[#a1a1aa] transition-colors hover:bg-gray-100 dark:hover:bg-[#222226] disabled:cursor-wait disabled:opacity-60 sm:ml-4"
                                       onClick={() =>
                                         getAllReplieComments(
                                           comment._id,
@@ -809,7 +809,7 @@ export default function PostDetails() {
                             onClick={() => {
                               setCurrentPage((page) => page + 1);
                             }}
-                            className="cursor-pointer inline-flex min-h-9 items-center justify-center rounded-full px-4 text-xs font-semibold text-[#707078] transition-colors hover:bg-[#f5f5f4] hover:text-[#16161a] sm:text-sm"
+                            className="cursor-pointer inline-flex min-h-9 items-center justify-center rounded-full px-4 text-xs font-semibold text-[#707078] dark:text-[#a1a1aa] transition-colors hover:bg-[#f5f5f4] dark:hover:bg-[#18181b] hover:text-[#16161a] dark:hover:text-[#f5f5f5] sm:text-sm"
                             aria-label={`Show all ${post.comments} comments`}>
                             Show more comments
                           </button>

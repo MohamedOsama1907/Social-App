@@ -128,10 +128,10 @@ export default function CreateComment({ id, getPost, getAllComments }) {
   }
 
   return (
-    <div className="sticky bottom-0 z-20 -mx-4 bg-white px-4 pb-2 pt-3 sm:-mx-6 sm:px-6">
+    <div className="sticky bottom-0 z-20 -mx-4 bg-white dark:bg-[#121212] px-4 pb-2 pt-3 sm:-mx-6 sm:px-6 transition-colors duration-150">
       <form onSubmit={handleSubmit}>
         {imagePreview && (
-          <div className="relative mb-3 w-fit max-w-full overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9]">
+          <div className="relative mb-3 w-fit max-w-full overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b]">
             <img
               src={imagePreview}
               alt="Comment image preview"
@@ -195,13 +195,13 @@ export default function CreateComment({ id, getPost, getAllComments }) {
                   ? "commentcontentError"
                   : undefined
               }
-              className="absolute bottom-0 left-0 z-10 max-h-36 min-h-11 w-full resize-none overflow-y-hidden rounded-xl border border-[#e8e8e6] bg-white px-3.5 py-3 pr-11 text-sm leading-5 text-[#16161a] shadow-[0_4px_16px_rgba(22,22,26,0.06)] outline-none transition-colors duration-150 placeholder:text-[#929298] hover:border-[#d8d8d5] focus:border-[#16161a] focus:shadow-[0_0_0_3px_rgba(22,22,26,0.06)] sm:pr-12"
+              className="absolute bottom-0 left-0 z-10 max-h-36 min-h-11 w-full resize-none overflow-y-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#18181b] px-3.5 py-3 pr-11 text-sm leading-5 text-[#16161a] dark:text-[#f5f5f5] shadow-[0_4px_16px_rgba(22,22,26,0.06)] dark:shadow-none outline-none transition-colors duration-150 placeholder:text-[#929298] dark:placeholder:text-[#71717a] hover:border-[#d8d8d5] dark:hover:border-[#38383e] focus:border-[#16161a] dark:focus:border-[#3b82f6] sm:pr-12"
             />
 
             <label
               htmlFor="commentImage"
               title="Attach an image"
-              className="absolute bottom-1 right-1 z-20 flex size-9 cursor-pointer items-center justify-center rounded-lg bg-white text-[#707078] transition-colors duration-150 hover:bg-[#f2f2f1] hover:text-[#16161a] focus-within:ring-2 focus-within:ring-[#16161a]/10">
+              className="absolute bottom-1 right-1 z-20 flex size-9 cursor-pointer items-center justify-center rounded-lg bg-white dark:bg-[#18181b] text-[#707078] dark:text-[#a1a1aa] transition-colors duration-150 hover:bg-[#f2f2f1] dark:hover:bg-[#222226] hover:text-[#16161a] dark:hover:text-[#f5f5f5] focus-within:ring-2 focus-within:ring-[#16161a]/10">
               <ImageIcon className="size-4.5" aria-hidden="true" />
             </label>
           </div>
@@ -209,7 +209,7 @@ export default function CreateComment({ id, getPost, getAllComments }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mb-0.5 inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#16161a] px-2.5 text-[11px] font-semibold text-white shadow-[0_4px_12px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] focus:outline-none focus:ring-2 focus:ring-[#16161a]/15 disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 sm:gap-1.5 sm:px-4 sm:text-sm disabled:cursor-not-allowed ">
+            className="mb-0.5 inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-2.5 text-[11px] font-semibold text-white dark:text-[#0a0a0a] shadow-[0_4px_12px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] dark:hover:bg-[#e4e4e7] focus:outline-none focus:ring-2 focus:ring-[#16161a]/15 disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 sm:gap-1.5 sm:px-4 sm:text-sm disabled:cursor-not-allowed ">
             {isSubmitting ? (
               <LoaderCircle
                 className="size-4 animate-spin"

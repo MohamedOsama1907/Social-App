@@ -143,9 +143,9 @@ export default function EditCommentForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-2 min-w-0 rounded-xl border border-[#e8e8e6] bg-white p-3 shadow-[0_1px_2px_rgba(15,15,16,0.04)]">
+      className="mt-2 min-w-0 rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#161618] p-3 shadow-[0_1px_2px_rgba(15,15,16,0.04)] dark:shadow-none">
       {imagePreview && (
-        <div className="relative mb-3 w-fit max-w-full overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9]">
+        <div className="relative mb-3 w-fit max-w-full overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b]">
           <img
             src={imagePreview}
             alt="Comment image preview"
@@ -187,12 +187,12 @@ export default function EditCommentForm({
           onChange={handleChange}
           onBlur={handleBlur}
           aria-invalid={Boolean(touched.content && errors.content)}
-          className="min-h-11 w-full resize-none rounded-xl border border-[#e8e8e6] bg-white px-3.5 py-2.5 pr-12 text-sm leading-5 text-[#16161a] outline-none transition-colors placeholder:text-[#929298] hover:border-[#d8d8d5] focus:border-[#16161a]"
+          className="min-h-11 w-full resize-none rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#1a1a1e] px-3.5 py-2.5 pr-12 text-sm leading-5 text-[#16161a] dark:text-[#f5f5f5] outline-none transition-colors placeholder:text-[#929298] dark:placeholder:text-[#71717a] hover:border-[#d8d8d5] dark:hover:border-[#38383e] focus:border-[#16161a] dark:focus:border-[#3b82f6]"
         />
         <label
           htmlFor={`edit-comment-image-${comment._id ?? comment.id}`}
           title="Replace comment image"
-          className="absolute bottom-1 right-1 flex size-9 cursor-pointer items-center justify-center rounded-lg bg-white text-[#707078] hover:bg-[#f2f2f1] hover:text-[#16161a]">
+          className="absolute bottom-1 right-1 flex size-9 cursor-pointer items-center justify-center rounded-lg bg-white dark:bg-[#1a1a1e] text-[#707078] dark:text-[#a1a1aa] hover:bg-[#f2f2f1] dark:hover:bg-[#26262c] hover:text-[#16161a] dark:hover:text-[#f5f5f5]">
           <ImageIcon className="size-4.5" aria-hidden="true" />
         </label>
       </div>
@@ -213,13 +213,13 @@ export default function EditCommentForm({
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className="min-h-9 cursor-pointer rounded-lg border border-[#e8e8e6] px-3 text-xs font-semibold text-[#424249] transition-colors hover:bg-[#f7f7f6] disabled:cursor-not-allowed disabled:opacity-60">
+          className="min-h-9 cursor-pointer rounded-lg border border-[#e8e8e6] dark:border-[#262626] px-3 text-xs font-semibold text-[#424249] dark:text-[#f5f5f5] transition-colors hover:bg-[#f7f7f6] dark:hover:bg-[#222226] disabled:cursor-not-allowed disabled:opacity-60">
           Cancel
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#16161a] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#303036] disabled:cursor-not-allowed disabled:opacity-60">
+          className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-3 text-xs font-semibold text-white dark:text-[#0a0a0a] transition-colors hover:bg-[#303036] dark:hover:bg-[#e4e4e7] disabled:cursor-not-allowed disabled:opacity-60">
           {isSubmitting ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
           ) : (

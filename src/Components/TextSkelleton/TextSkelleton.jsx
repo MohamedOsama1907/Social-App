@@ -3,7 +3,7 @@ import { Skeleton } from "@/Components/ui/skeleton";
 export default function TextSkelleton() {
   return (
     <div className="mx-auto w-full max-w-[900px] px-0 py-2 sm:py-3">
-      <article className="mx-auto w-full overflow-hidden rounded-2xl border border-[#e8e8e6] bg-white shadow-[0_8px_24px_rgba(22,22,26,0.06)]">
+      <article className="mx-auto w-full overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-[0_8px_24px_rgba(22,22,26,0.06)] dark:shadow-none transition-colors duration-150">
         <header className="flex items-start justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:px-7">
           <div className="flex min-w-0 items-center gap-3">
             <Skeleton className="size-10 shrink-0 rounded-full sm:size-11" />
@@ -27,7 +27,7 @@ export default function TextSkelleton() {
         </div>
 
         <footer className="px-4 py-4 sm:px-6 lg:px-7">
-          <div className="flex items-center justify-between border-b border-[#eeeeec] pb-3">
+          <div className="flex items-center justify-between border-b border-[#eeeeec] dark:border-[#262626] pb-3">
             <Skeleton className="h-4 w-16 sm:w-20" />
             <div className="flex items-center gap-3">
               <Skeleton className="h-4 w-20 sm:w-24" />

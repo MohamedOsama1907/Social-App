@@ -77,23 +77,23 @@ export default function SharePostModal({
   return createPortal(
     // Backdrop
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 px-3 py-4 sm:px-4 sm:py-20"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16161a]/40 dark:bg-black/60 px-3 py-4 sm:px-4 sm:py-20 backdrop-blur-xs"
       onClick={onClose}>
       {/* Modal */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-post-title"
-        className="flex max-h-full w-full max-w-[760px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] bg-white shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)] md:max-w-[500px] lg:max-w-[700px]">
+        className="flex max-h-full w-full max-w-[760px] flex-col overflow-hidden rounded-2xl border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-[0_8px_24px_rgba(22,22,26,0.06),0_24px_64px_-16px_rgba(22,22,26,0.18)] dark:shadow-none md:max-w-[500px] lg:max-w-[700px]">
         {/* Header */}
-        <header className="flex items-start justify-between gap-3 border-b border-[#eeeeec] px-4 py-3.5 sm:px-6 sm:py-4">
+        <header className="flex items-start justify-between gap-3 border-b border-[#eeeeec] dark:border-[#262626] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0">
             <h2
               id="share-post-title"
-              className="text-base font-semibold text-[#16161a] sm:text-lg">
+              className="text-base font-semibold text-[#16161a] dark:text-[#f5f5f5] dark:text-[#f5f5f5] sm:text-lg">
               Share Post
             </h2>
-            <p className="mt-0.5 text-xs text-[#707078] sm:text-sm">
+            <p className="mt-0.5 text-xs text-[#707078] dark:text-[#a1a1aa] dark:text-[#a1a1aa] sm:text-sm">
               Share this post with your followers
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function SharePostModal({
             type="button"
             onClick={() => setIsShareModalOpen(false)}
             aria-label="Close"
-            className=" -mr-1.5  cursor-pointer shrink-0 rounded-full p-1.5 text-[#929298] transition-colors duration-150 hover:bg-[#f2f2f1] hover:text-[#16161a]">
+            className=" -mr-1.5  cursor-pointer shrink-0 rounded-full p-1.5 text-[#929298] dark:text-[#71717a] dark:text-[#71717a] transition-colors duration-150 hover:bg-[#f2f2f1] dark:hover:bg-[#1e1e24] hover:text-[#16161a] dark:text-[#f5f5f5] dark:hover:text-[#f5f5f5]">
             <X className="size-5" aria-hidden="true" />
           </button>
         </header>
@@ -129,7 +129,7 @@ export default function SharePostModal({
                   onBlur={handleBlur}
                   rows={2}
                   placeholder="Say something about this post..."
-                  className="w-full resize-none rounded-xl border border-[#e8e8e6] bg-[#fafaf9] px-3.5 py-3 text-sm leading-6 text-[#16161a] placeholder:text-[#929298] outline-none transition-colors duration-150 hover:border-[#d8d8d5] focus:border-[#16161a] focus:bg-white focus:shadow-[0_0_0_3px_rgba(22,22,26,0.06)] sm:text-base"
+                  className="w-full resize-none rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#18181b] px-3.5 py-3 text-sm leading-6 text-[#16161a] dark:text-[#f5f5f5] dark:text-[#f5f5f5] placeholder:text-[#929298] dark:text-[#71717a] dark:placeholder:text-[#71717a] outline-none transition-colors duration-150 hover:border-[#d8d8d5] dark:hover:border-[#38383e] focus:border-[#16161a] dark:focus:border-[#3b82f6] focus:bg-white dark:focus:bg-[#161618] sm:text-base"
                 />
                 {errors.body && touched.body ? (
                   <p className="mt-1 text-[13px] text-[#dc2626] bg-transparent">
@@ -142,7 +142,7 @@ export default function SharePostModal({
             </div>
 
             {/* Original post preview */}
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9]">
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618]">
               <div className="flex items-center gap-2.5 px-3.5 py-3 sm:px-4">
                 <img
                   loading="lazy"
@@ -152,14 +152,14 @@ export default function SharePostModal({
                 />
                 <div className="min-w-0">
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
-                    <h3 className="truncate text-xs font-semibold text-[#16161a] sm:text-sm">
+                    <h3 className="truncate text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] dark:text-[#f5f5f5] sm:text-sm">
                       {post.user.name}
                     </h3>
-                    <span className="truncate text-xs text-[#707078]">
+                    <span className="truncate text-xs text-[#707078] dark:text-[#a1a1aa]">
                       @{post.user.username}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-[11px] text-[#929298] sm:text-xs">
+                  <div className="flex items-center gap-1 text-[11px] text-[#929298] dark:text-[#71717a] sm:text-xs">
                     <span>{formatRelativePostTime(post.createdAt)}</span>
                     <span aria-hidden="true">·</span>
                   </div>
@@ -167,7 +167,7 @@ export default function SharePostModal({
               </div>
 
               {post.body && (
-                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-4 pb-5 text-sm leading-6 text-[#16161a] sm:px-6 sm:text-base lg:px-7">
+                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-4 pb-5 text-sm leading-6 text-[#16161a] dark:text-[#f5f5f5] sm:px-6 sm:text-base lg:px-7">
                   {post.body}
                 </p>
               )}
@@ -180,7 +180,7 @@ export default function SharePostModal({
                 />
               )}
               {post.sharedPost && (
-                <div className="mx-4 mb-5 overflow-hidden rounded-xl border border-[#e8e8e6] bg-[#fafaf9] sm:mx-6 lg:mx-7">
+                <div className="mx-4 mb-5 overflow-hidden rounded-xl border border-[#e8e8e6] dark:border-[#262626] bg-[#fafaf9] dark:bg-[#161618] sm:mx-6 lg:mx-7">
                   <div className="flex items-center gap-2.5 px-3.5 py-3 sm:px-4">
                     <img
                       loading="lazy"
@@ -190,14 +190,14 @@ export default function SharePostModal({
                     />
                     <div className="min-w-0">
                       <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
-                        <h3 className="truncate text-xs font-semibold text-[#16161a] sm:text-sm">
+                        <h3 className="truncate text-xs font-semibold text-[#16161a] dark:text-[#f5f5f5] dark:text-[#f5f5f5] sm:text-sm">
                           {post.sharedPost.user.name}
                         </h3>
-                        <span className="truncate text-xs text-[#707078]">
+                        <span className="truncate text-xs text-[#707078] dark:text-[#a1a1aa]">
                           @{post.sharedPost.user.username}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] text-[#929298] sm:text-xs">
+                      <div className="flex items-center gap-1 text-[11px] text-[#929298] dark:text-[#71717a] sm:text-xs">
                         <span>
                           {formatRelativePostTime(post.sharedPost.createdAt)}
                         </span>
@@ -209,7 +209,7 @@ export default function SharePostModal({
                   </div>
 
                   {post.sharedPost.body && (
-                    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-3.5 pb-3 text-xs leading-5 text-[#16161a] sm:px-4 sm:text-sm">
+                    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] px-3.5 pb-3 text-xs leading-5 text-[#16161a] dark:text-[#f5f5f5] sm:px-4 sm:text-sm">
                       {post.sharedPost.body.trim()}
                     </p>
                   )}
@@ -228,16 +228,16 @@ export default function SharePostModal({
           </div>
 
           {/* Actions */}
-          <footer className="flex items-center justify-end gap-2.5 border-t border-[#eeeeec] px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4">
+          <footer className="flex items-center justify-end gap-2.5 border-t border-[#eeeeec] dark:border-[#262626] px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={() => setIsShareModalOpen(false)}
-              className="cursor-pointer rounded-lg border border-[#e8e8e6] bg-white px-4 py-2 text-xs font-medium text-[#16161a] transition-colors duration-150 hover:bg-[#fafaf9] sm:px-5 sm:py-2.5 sm:text-sm">
+              className="cursor-pointer rounded-lg border border-[#e8e8e6] dark:border-[#262626] bg-white dark:bg-[#18181b] px-4 py-2 text-xs font-medium text-[#16161a] dark:text-[#f5f5f5] transition-colors duration-150 hover:bg-[#fafaf9] dark:hover:bg-[#222226] sm:px-5 sm:py-2.5 sm:text-sm">
               Cancel
             </button>
             <button
               type="submit"
-              className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#16161a] px-5 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] sm:px-6 sm:py-2.5 sm:text-sm">
+              className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#16161a] dark:bg-[#f5f5f5] px-5 py-2 text-xs font-semibold text-white dark:text-[#0a0a0a] shadow-[0_8px_24px_rgba(22,22,26,0.10)] transition-colors duration-150 hover:bg-[#2a2a2e] dark:hover:bg-[#e4e4e7] sm:px-6 sm:py-2.5 sm:text-sm">
               <Share2 className="size-4" aria-hidden="true" />
               Share
             </button>

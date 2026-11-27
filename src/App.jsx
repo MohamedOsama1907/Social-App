@@ -8,6 +8,7 @@ import NotFound from "./Page/NotFound/NotFound";
 import Layout from "./Components/Layout/Layout";
 import { Toaster } from "sonner";
 import UserProvider from "./Components/Context/use.context";
+import { ThemeProvider } from "./Components/Context/ThemeContext";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import UserProfile from "./Page/UserProfile/UserProfile";
 import PostDetails from "./Page/PostDetails/PostDetails";
@@ -86,7 +87,7 @@ const router = createBrowserRouter([
 ]);
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <UserProvider>
           <Detector
@@ -98,15 +99,17 @@ function App() {
 
           <Toaster
             position="top-right"
+            richColors
             toastOptions={{
               classNames: {
-                toast: "bg-[#16161a]! text-white!",
+                toast:
+                  "dark:bg-[#18181b]! dark:text-[#f5f5f5]! dark:border-[#27272a]! bg-[#16161a]! text-white! shadow-lg rounded-xl",
               },
             }}
           />
         </UserProvider>
       </QueryClientProvider>
-    </>
+    </ThemeProvider>
   );
 }
 

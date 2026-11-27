@@ -3,50 +3,50 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 @layer base {
   body {
     font-family: "Readex Pro Variable", sans-serif;
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased transition-colors duration-150 overflow-x-hidden;
   }
   * {
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans;
+    @apply font-sans overflow-x-hidden;
   }
 }
 @layer components {
   .logoutBtn {
-    @apply text-[#c0393f] bg-[#fafafa] hover:bg-[#fbecec]
-     border border-[rgba(15,15,16,0.08)] hover:border-[rgba(192,57,63,0.22)] py-2 px-4 cursor-pointer relative bottom-0 duration-300 ease-in-out  transition;
+    @apply text-[#c0393f] dark:text-[#f87171] bg-[#fafafa] dark:bg-[#1a1213] hover:bg-[#fbecec] dark:hover:bg-[#281416]
+     border border-[rgba(15,15,16,0.08)] dark:border-[rgba(248,113,113,0.2)] hover:border-[rgba(192,57,63,0.22)] dark:hover:border-[rgba(248,113,113,0.4)] py-2 px-4 cursor-pointer relative bottom-0 duration-300 ease-in-out transition;
   }
   .toolTip {
-    @apply pointer-events-none absolute left-[-20%] top-[130%] translate-x-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#1c1c1e] text-white text-xs whitespace-nowrap opacity-0  group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 z-50;
+    @apply pointer-events-none absolute left-[-20%] top-[130%] translate-x-1/2 ml-3 px-2.5 py-1.5 rounded-md bg-[#1c1c1e] dark:bg-[#262626] text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 z-50 border border-white/10 shadow-lg;
   }
   .linkStyle {
     @apply relative flex items-center justify-center lg:justify-start space-x-0 lg:space-x-4 px-3 lg:px-4 py-3 lg:py-2 rounded-[10px] transition-colors duration-150;
   }
   .mainSignup {
-    @apply grid lg:grid-cols-[1fr_1.2fr] grid-rows-[0.7fr_1.3fr] md:grid-rows-1 min-h-screen grid-cols-1;
+    @apply grid lg:grid-cols-[1fr_1.2fr] grid-rows-[0.7fr_1.3fr] md:grid-rows-1 min-h-screen grid-cols-1 overflow-x-hidden;
   }
   .art-panel {
-    @apply bg-[radial-gradient(ellipse_at_30%_20%,#ffffff_0%,#efefed_55%,#e6e6e3_100%)] flex justify-between flex-col  relative  p-8 md:p-12 overflow-hidden;
+    @apply bg-[radial-gradient(ellipse_at_30%_20%,#ffffff_0%,#efefed_55%,#e6e6e3_100%)] dark:bg-[radial-gradient(ellipse_at_30%_20%,#18181c_0%,#121214_55%,#0a0a0a_100%)] flex justify-between flex-col relative p-8 md:p-12 overflow-hidden;
   }
   .rightDividerLine {
-    @apply lg:hidden absolute left-0 right-0 bottom-0 h-px bg-linear-to-r from-[#16161a]/8 from-70% to-transparent to-100% pointer-events-none;
+    @apply lg:hidden absolute left-0 right-0 bottom-0 h-px bg-linear-to-r from-[#16161a]/8 dark:from-[#262626] from-70% to-transparent to-100% pointer-events-none;
   }
   .bottomDividerLine {
-    @apply hidden lg:block absolute top-0 right-0 bottom-0 w-px bg-linear-to-b from-[#16161a]/8 from-70% to-transparent to-100% pointer-events-none;
+    @apply hidden lg:block absolute top-0 right-0 bottom-0 w-px bg-linear-to-b from-[#16161a]/8 dark:from-[#262626] from-70% to-transparent to-100% pointer-events-none;
   }
   .inputField {
-    @apply py-[10px] w-full rounded-xl md:rounded-[13px] lg:rounded-[15px] border border-[#d9d9d9] px-4 text-sm md:text-base outline-none placeholder:text-[#9ca3af] focus:border-[#16161a] placeholder:text-sm  lg:placeholder:text-[13px]  xl:placeholder:text-[15px];
+    @apply py-[10px] w-full rounded-xl md:rounded-[13px] lg:rounded-[15px] border border-[#e2e2e0] dark:border-[#27272a] bg-[#f7f7f6] dark:bg-[#161618] text-[#16161a] dark:text-[#f5f5f5] px-4 text-sm md:text-base outline-none placeholder:text-[#9ca3af] dark:placeholder:text-[#71717a] focus:border-[#16161a] focus:bg-white dark:focus:border-[#3b82f6] dark:focus:bg-[#18181c] focus:ring-2 focus:ring-[#16161a]/10 dark:focus:ring-2 dark:focus:ring-[#3b82f6]/25 dark:[color-scheme:dark] placeholder:text-sm lg:placeholder:text-[13px] xl:placeholder:text-[15px] transition-all duration-150;
   }
   .label {
-    @apply mb-2 block text-[16px] font-semibold leading-5;
+    @apply mb-2 block text-[16px] font-semibold leading-5 text-[#16161a] dark:text-[#f5f5f5];
   }
   .submitBtn {
-    @apply py-3 w-full rounded-[15px] bg-[#16161a] text-sm md:text-[18px] font-semibold text-white transition-colors hover:bg-[#303036] cursor-pointer;
+    @apply py-3 w-full rounded-[15px] bg-[#16161a] dark:bg-[#f5f5f5] text-sm md:text-[18px] font-semibold text-white dark:text-[#0a0a0a] transition-all hover:bg-[#303036] dark:hover:bg-[#e4e4e7] active:scale-[0.99] cursor-pointer shadow-sm;
   }
 }
 
@@ -129,37 +129,38 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #121212;
+  --card-foreground: #f5f5f5;
+  --popover: #141414;
+  --popover-foreground: #f5f5f5;
+  --primary: #f5f5f5;
+  --primary-foreground: #0a0a0a;
+  --secondary: #18181b;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #f5f5f5;
+  --destructive: #ef4444;
+  --border: #262626;
+  --input: #262626;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #ec4899;
+  --sidebar: #121212;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e1e22;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #262626;
+  --sidebar-ring: #3b82f6;
 }
 @keyframes feed-end-enter {
   from {
